@@ -7,6 +7,11 @@ updates:
     groups:
       dependencias:
         patterns: ["*"]
+    ignore:
+      # TypeScript 7 (compilador nativo) ainda não é suportado pelo typescript-eslint usado pelo eslint-config-next.
+      # Remover quando o eslint-config-next suportar TS 7.
+      - dependency-name: typescript
+        versions: [">=7"]
     open-pull-requests-limit: 3
   - package-ecosystem: github-actions
     directory: /
