@@ -1,6 +1,6 @@
 # IZZALOH — site oficial
 
-Site institucional e vitrine da marca **IZZALOH**, com as linhas **LINGERIE** e **HOME**.
+Site institucional e vitrine da marca **IZZALOH**, com as linhas **LINGERIE** e **3D**.
 Não há checkout próprio: a compra é direcionada para o WhatsApp e, quando as lojas existirem, para a Shopee e o Mercado Livre.
 
 - **Stack:** Next.js 16 (App Router, exportação estática) · React 19 · TypeScript · Tailwind CSS 4 · Lucide · Vitest
@@ -40,7 +40,7 @@ src/
   components/          componentes reutilizáveis (header, footer, cards, botões, formulário)
   data/
     site.ts            dados institucionais (WhatsApp, Instagram, marketplaces)
-    catalog.ts         catálogo único: produtos LING-### e HOME-###, categorias
+    catalog.ts         catálogo único: produtos LING-### e 3D-###, categorias
   lib/                 WhatsApp, SEO/JSON-LD, caminhos de assets
 brand/                 identidade visual (fonte de verdade dos logos)
 tools/brand/           scripts que geram logos, etiquetas e assets do site
@@ -50,7 +50,7 @@ docs/                  análise, identidade, site e publicação
 
 ## Como atualizar o conteúdo
 
-- **Produto novo:** adicione um item em `src/data/catalog.ts` com o próximo código (`LING-007`, `HOME-001`…). A página, o sitemap e os dados estruturados são gerados sozinhos. Os testes barram código ou slug duplicado.
+- **Produto novo:** adicione um item em `src/data/catalog.ts` com o próximo código (`LING-007`, `3D-001`…). A página, o sitemap e os dados estruturados são gerados sozinhos. Os testes barram código ou slug duplicado.
 - **Fotos:** salve em `public/produtos/` como `LING-001-01-capa.jpg` (1200×1200) e liste em `images`. Só use fotos com direito de uso.
 - **Preço:** preencha `price` só quando estiver confirmado. Sem preço, o site mostra "Preço sob consulta" e não publica oferta no Google.
 - **Links da Shopee e do Mercado Livre:** preencha em `src/data/site.ts` e no `marketplaces` de cada produto. Os botões aparecem automaticamente.

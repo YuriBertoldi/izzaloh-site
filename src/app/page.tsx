@@ -10,15 +10,15 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
-  title: { absolute: "IZZALOH | Lingerie de algodão e organização para a casa" },
+  title: { absolute: "IZZALOH | Lingerie de algodão e peças em impressão 3D" },
   description:
-    "Lingerie de algodão confortável e, em breve, organizadores e utilidades para a casa feitos em impressão 3D. Atendimento pelo WhatsApp.",
+    "Lingerie de algodão confortável e, em breve, organizadores, utilidades e acessórios feitos em impressão 3D. Atendimento pelo WhatsApp.",
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
   const featured = productsByLine("lingerie").slice(0, 4);
-  const homeCategories = categoriesByLine("home");
+  const categories3d = categoriesByLine("3d");
 
   return (
     <>
@@ -36,12 +36,12 @@ export default function HomePage() {
               Cuidado com o que é <span className="text-brand-gradient">seu</span>, todos os dias.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone">
-              Lingerie de algodão confortável e, em breve, peças que deixam a casa mais organizada. Feito com capricho, atendido de perto.
+              Lingerie de algodão confortável e, em breve, peças em impressão 3D que facilitam o dia a dia. Feito com capricho, atendido de perto.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/lingerie/">Ver Lingerie</ButtonLink>
-              <ButtonLink href="/home/" variant="outline">
-                Conhecer a linha Home
+              <ButtonLink href="/3d/" variant="outline">
+                Conhecer a linha 3D
               </ButtonLink>
             </div>
           </div>
@@ -61,11 +61,11 @@ export default function HomePage() {
       {/* Apresentação */}
       <section className="py-20 md:py-28">
         <Container className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-end">
-          <SectionHeading eyebrow="Sobre a marca" title="Do Instagram para a sua casa" />
+          <SectionHeading eyebrow="Sobre a marca" title="Do Instagram para o seu dia a dia" />
           <p className="text-lg leading-relaxed text-stone">
             A IZZALOH começou vendendo lingerie de algodão pelo Instagram e pelo WhatsApp, com atendimento próximo. Agora a marca cresce em duas
-            linhas: <strong className="text-ink">LINGERIE</strong>, para vestir com conforto, e <strong className="text-ink">HOME</strong>, para
-            organizar o dia a dia com objetos bonitos e funcionais.
+            linhas: <strong className="text-ink">LINGERIE</strong>, para vestir com conforto, e <strong className="text-ink">3D</strong>, para o dia a
+            dia: organizadores, utilidades e acessórios bonitos e funcionais, feitos em impressão 3D.
           </p>
         </Container>
       </section>
@@ -91,19 +91,19 @@ export default function HomePage() {
             </span>
           </Link>
           <Link
-            href="/home/"
+            href="/3d/"
             className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-ink p-8 text-paper"
-            style={{ backgroundImage: `url(${asset("/brand/padrao-grade-home.svg")})`, backgroundSize: "80px" }}
+            style={{ backgroundImage: `url(${asset("/brand/padrao-grade-3d.svg")})`, backgroundSize: "80px" }}
           >
             <img
-              src={asset("/brand/izzaloh-home-branco.svg")}
+              src={asset("/brand/izzaloh-3d-branco.svg")}
               alt=""
               className="absolute top-10 left-1/2 w-56 -translate-x-1/2"
               width={240}
               height={200}
             />
-            <h2 className="text-4xl">{lineInfo.home.name}</h2>
-            <p className="mt-2 max-w-sm text-paper/85">{lineInfo.home.tagline}</p>
+            <h2 className="text-4xl">{lineInfo["3d"].name}</h2>
+            <p className="mt-2 max-w-sm text-paper/85">{lineInfo["3d"].tagline}</p>
             <span className="mt-6 inline-flex items-center gap-2 font-label text-sm tracking-[0.2em] text-sand uppercase">
               Em breve · conheça <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </span>
@@ -130,12 +130,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* HOME teaser */}
+      {/* Prévia da linha 3D */}
       <section className="py-20 md:py-28">
         <Container className="grid gap-12 md:grid-cols-2 md:items-center">
           <div>
-            <SectionHeading eyebrow="IZZALOH HOME · em breve" title="Organização bonita, feita sob medida para o dia a dia">
-              Peças funcionais impressas em 3D, em PLA e PETG, nas cores preto, branco e bege. Compactas e pensadas para o uso real da casa.
+            <SectionHeading eyebrow="IZZALOH 3D · em breve" title="Peças funcionais, feitas sob medida para o dia a dia">
+              Peças funcionais impressas em 3D, em PLA e PETG, nas cores preto, branco e bege. De organizadores a chaveiros, compactas e pensadas para
+              o uso real.
             </SectionHeading>
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
               <li className="flex flex-col gap-2 rounded-2xl border border-line p-4">
@@ -148,12 +149,12 @@ export default function HomePage() {
               </li>
               <li className="flex flex-col gap-2 rounded-2xl border border-line p-4">
                 <Heart className="size-5" aria-hidden="true" />
-                <span className="text-sm">Cores que combinam com a casa</span>
+                <span className="text-sm">Cores neutras que combinam com tudo</span>
               </li>
             </ul>
           </div>
           <ul className="grid grid-cols-2 gap-4">
-            {homeCategories.map((category) => (
+            {categories3d.map((category) => (
               <li key={category.slug} className="rounded-2xl bg-sand/60 p-5">
                 <h3 className="text-2xl">{category.name}</h3>
                 <p className="mt-2 text-sm text-stone">{category.description}</p>

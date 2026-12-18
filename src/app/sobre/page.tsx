@@ -6,7 +6,7 @@ import { asset } from "@/lib/asset";
 
 export const metadata = pageMetadata({
   title: "Sobre a IZZALOH",
-  description: "Conheça a IZZALOH, uma marca de família de lingerie de algodão que agora também cria peças de organização para a casa.",
+  description: "Conheça a IZZALOH, uma marca de família de lingerie de algodão que agora também cria peças funcionais em impressão 3D.",
   path: "/sobre/",
 });
 
@@ -14,7 +14,7 @@ const values = [
   { title: "Conforto", text: "Algodão no corpo da peça e acabamentos que não incomodam." },
   { title: "Proximidade", text: "Atendimento direto, por quem conhece cada produto." },
   { title: "Capricho", text: "Do tecido à embalagem, cada detalhe importa." },
-  { title: "Organização", text: "Objetos simples que facilitam a rotina da casa." },
+  { title: "Funcionalidade", text: "Objetos simples que facilitam a rotina." },
 ];
 
 export default function AboutPage() {
@@ -44,7 +44,7 @@ export default function AboutPage() {
                 confortáveis, e atendimento próximo.
               </p>
               <p>
-                Agora a marca cresce com a <strong className="text-ink">IZZALOH HOME</strong>, uma linha de organizadores e utilidades para a casa,
+                Agora a marca cresce com a <strong className="text-ink">IZZALOH 3D</strong>, uma linha de organizadores, utilidades e acessórios,
                 produzidos em impressão 3D. São dois universos com o mesmo cuidado com o que é pessoal e cotidiano.
               </p>
             </div>
@@ -70,8 +70,8 @@ export default function AboutPage() {
           </ul>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/lingerie/">Ver Lingerie</ButtonLink>
-            <ButtonLink href="/home/" variant="outline">
-              Conhecer a linha Home
+            <ButtonLink href="/3d/" variant="outline">
+              Conhecer a linha 3D
             </ButtonLink>
           </div>
         </Container>

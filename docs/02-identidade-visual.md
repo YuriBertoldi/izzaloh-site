@@ -5,9 +5,9 @@
 
 ## O que foi feito
 - **Monograma IL com coração redesenhado**, preservando a caligrafia e o coração do logo original. O traço ficou mais firme para leitura no celular.
-- **Monograma compacto** (serifa itálica) para favicon, carimbo, gravação na peça 3D e a linha HOME. Continua legível em 16 px.
+- **Monograma compacto** (serifa itálica) para favicon, carimbo, gravação na peça 3D e a linha 3D. Continua legível em 16 px.
 - **Wordmark IZZALOH** em Cormorant Garamond 600, com espaçamento de 0,2 em.
-- **Duas assinaturas de linha:** LINGERIE (script + degradê) e HOME (compacto + preto/branco/taupe, sem degradê).
+- **Duas assinaturas de linha:** LINGERIE (script + degradê) e 3D (compacto + preto/branco/taupe, sem degradê).
 - Tokens de cor e tipografia, elementos gráficos, etiquetas e embalagens, guia de fotografia e tom de voz.
 - Todo o texto dos logos foi **convertido em contorno**, então os SVG abrem iguais em qualquer computador ou gráfica.
 
@@ -17,10 +17,10 @@
 |---|---|
 | `brand/logo/izzaloh/` | principal (vertical), horizontal, monograma, monograma compacto. Cada um em gradiente, preto e branco, em SVG e PNG transparente de 1200 px |
 | `brand/logo/lingerie/` | IZZALOH LINGERIE vertical e horizontal (gradiente, preto, branco) |
-| `brand/logo/home/` | IZZALOH HOME vertical e horizontal (preto, branco, taupe) |
-| `brand/icons/` | avatares 1024 px (marca, lingerie, home, home-areia), favicon SVG + PNG 32/192/512, apple-touch-icon 180 |
-| `brand/aplicacoes/` | tag 50×90 (frente/verso), selos Ø50 mm, etiqueta de caixa HOME 100×50, cartão de agradecimento 90×50, todos em SVG com medida real em mm + PNG |
-| `brand/elementos/` | coração (3 cores), faixa degradê, padrão de corações, grade de pontos HOME |
+| `brand/logo/3d/` | IZZALOH 3D vertical e horizontal (preto, branco, taupe) |
+| `brand/icons/` | avatares 1024 px (marca, lingerie, 3d, 3d-areia), favicon SVG + PNG 32/192/512, apple-touch-icon 180 |
+| `brand/aplicacoes/` | tag 50×90 (frente/verso), selos Ø50 mm, etiqueta de caixa 3D 100×50, cartão de agradecimento 90×50, todos em SVG com medida real em mm + PNG |
+| `brand/elementos/` | coração (3 cores), faixa degradê, padrão de corações, grade de pontos 3D |
 | `brand/tokens/` | `tokens.json` (fonte da verdade) e `tokens.css` (`@theme` do Tailwind v4) |
 | `brand/manual/` | manual de identidade visual (HTML) |
 | `tools/brand/` | scripts que geram tudo acima: `npm install && npm run build` |
@@ -30,7 +30,7 @@
 | Decisão | Por quê |
 |---|---|
 | Manter o degradê coral → violeta | É o que já identifica a marca no Instagram e na etiqueta física |
-| Degradê **só** na LINGERIE e na marca-mãe | A HOME pede uma estética minimalista. Preto, branco e bege combinam com os filamentos PLA/PETG disponíveis |
+| Degradê **só** na LINGERIE e na marca-mãe | A 3D pede uma estética minimalista. Preto, branco e bege combinam com os filamentos PLA/PETG disponíveis |
 | Criar o "rose profundo" `#B83A86` | O rose do degradê tem contraste de 3,9:1 com branco e não passa no WCAG AA. O profundo tem 5,3:1 |
 | Botão WhatsApp `#146C3B` | O verde padrão (4,1:1) não passa no AA. Este tem 6,5:1 |
 | Fontes Google (OFL) | Uso comercial livre, sem custo de licença |

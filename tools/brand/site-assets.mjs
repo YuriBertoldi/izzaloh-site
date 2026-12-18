@@ -23,11 +23,11 @@ const copies = [
   ["logo/izzaloh/izzaloh-monograma-compacto-branco.svg", "izzaloh-monograma-compacto-branco.svg"],
   ["logo/lingerie/izzaloh-lingerie-gradiente.svg", "izzaloh-lingerie-gradiente.svg"],
   ["logo/lingerie/izzaloh-lingerie-branco.svg", "izzaloh-lingerie-branco.svg"],
-  ["logo/home/izzaloh-home-preto.svg", "izzaloh-home-preto.svg"],
-  ["logo/home/izzaloh-home-branco.svg", "izzaloh-home-branco.svg"],
+  ["logo/3d/izzaloh-3d-preto.svg", "izzaloh-3d-preto.svg"],
+  ["logo/3d/izzaloh-3d-branco.svg", "izzaloh-3d-branco.svg"],
   ["icons/avatar-izzaloh.png", "logo-quadrado.png"],
   ["elementos/padrao-coracoes-linho.svg", "padrao-coracoes.svg"],
-  ["elementos/padrao-grade-home.svg", "padrao-grade-home.svg"],
+  ["elementos/padrao-grade-3d.svg", "padrao-grade-3d.svg"],
 ];
 for (const [from, to] of copies) fs.copyFileSync(path.join(brand, from), path.join(publicBrand, to));
 
@@ -41,7 +41,7 @@ const H = 630;
 const gradient = paint("gradient", "og", 0, W);
 const mark = monogram({ size: 300 });
 const word = wordmark({ size: 92 });
-const sub = lineName("LINGERIE  ·  HOME", { size: 24, letterSpacing: 0.5 });
+const sub = lineName("LINGERIE  ·  3D", { size: 24, letterSpacing: 0.5 });
 const blockHeight = mark.height + 36 + word.height + 34 + sub.height;
 const top = (H - blockHeight) / 2;
 const body = [
@@ -53,5 +53,5 @@ const body = [
 ].join("\n");
 const og = svgDocument({ width: W, height: H, body, defs: gradient.defs, title: "IZZALOH" });
 fs.writeFileSync(path.join(appDir, "opengraph-image.png"), renderPng(og, W));
-fs.writeFileSync(path.join(appDir, "opengraph-image.alt.txt"), "IZZALOH — Lingerie e Home");
+fs.writeFileSync(path.join(appDir, "opengraph-image.alt.txt"), "IZZALOH — Lingerie e 3D");
 console.log("Assets do site atualizados.", fmt(blockHeight));

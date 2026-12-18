@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "IZZALOH",
     short_name: "IZZALOH",
-    description: "Lingerie de algodão e organização para a casa.",
+    description: "Lingerie de algodão e peças funcionais em impressão 3D.",
     start_url: asset("/"),
     display: "standalone",
     background_color: "#F7F3EE",

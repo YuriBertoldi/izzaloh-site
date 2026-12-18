@@ -80,7 +80,7 @@ function save(dir, name, svg, width = 1200) {
   save(appDir, "tag-lingerie-verso", doc(50, 90, back, "", "Tag IZZALOH LINGERIE — verso"), 600);
 }
 
-// 2) Selo adesivo redondo 50 mm (fechamento de embalagem) — LINGERIE e HOME
+// 2) Selo adesivo redondo 50 mm (fechamento de embalagem) — LINGERIE e 3D
 {
   const S = 500;
   const gradient = paint("gradient", "sealGradient", 0, S);
@@ -91,31 +91,31 @@ function save(dir, name, svg, width = 1200) {
     centered("IZZALOH", { size: 30, y: 360, width: S, color: colors.paper, spacing: 0.5 });
   save(appDir, "selo-lingerie-50mm", doc(50, 50, sealLingerie, gradient.defs, "Selo IZZALOH LINGERIE"), 600);
 
-  const sealHome =
+  const seal3d =
     `<circle cx="250" cy="250" r="250" fill="${colors.ink}"/>` +
     `<circle cx="250" cy="250" r="225" fill="none" stroke="${colors.sand}" stroke-width="2"/>` +
     scaled(monogram({ size: 300, compact: true }), 150, 175, 110, colors.paper).svg +
     centered("IZZALOH", { size: 30, y: 340, width: S, color: colors.paper, spacing: 0.5 }) +
-    centered("HOME", { size: 20, y: 390, width: S, color: colors.sand, spacing: 0.6 });
-  save(appDir, "selo-home-50mm", doc(50, 50, sealHome, "", "Selo IZZALOH HOME"), 600);
+    centered("3D", { size: 20, y: 390, width: S, color: colors.sand, spacing: 0.6 });
+  save(appDir, "selo-3d-50mm", doc(50, 50, seal3d, "", "Selo IZZALOH 3D"), 600);
 }
 
-// 3) Etiqueta de caixa HOME 100×50 mm (produto impresso em 3D)
+// 3) Etiqueta de caixa 3D 100×50 mm (produto impresso em 3D)
 {
   const W = 1000;
   const H = 500;
   const mark = scaled(monogram({ size: 300, compact: true }), 120, 60, 70, colors.ink);
   const word = scaled(wordmark({ size: 100 }), 300, 60, 70 + mark.height + 30, colors.ink);
-  const fields = ["PRODUTO  [NOME DO PRODUTO]", "CÓDIGO  [HOME-000]", "MATERIAL  [PLA / PETG]", "COR  [PRETO / BRANCO / BEGE]", "MEDIDAS  [L × P × A MM]"];
+  const fields = ["PRODUTO  [NOME DO PRODUTO]", "CÓDIGO  [3D-000]", "MATERIAL  [PLA / PETG]", "COR  [PRETO / BRANCO / BEGE]", "MEDIDAS  [L × P × A MM]"];
   const body =
     `<rect width="${W}" height="${H}" fill="${colors.paper}" stroke="${colors.ink}" stroke-width="3"/>` +
     mark.svg +
     word.svg +
-    left("HOME", { size: 20, x: 62, y: 70 + mark.height + 30 + word.height + 22, color: colors.taupe, spacing: 0.6 }) +
+    left("3D", { size: 20, x: 62, y: 70 + mark.height + 30 + word.height + 22, color: colors.taupe, spacing: 0.6 }) +
     `<rect x="420" y="60" width="2" height="380" fill="${colors.sand}"/>` +
     fields.map((field, index) => left(field, { size: 22, x: 460, y: 80 + index * 75, color: colors.ink })).join("") +
     left("FEITO NO BRASIL COM IMPRESSÃO 3D", { size: 15, x: 60, y: 430, color: colors.stone, spacing: 0.2 });
-  save(appDir, "etiqueta-caixa-home-100x50mm", doc(100, 50, body, "", "Etiqueta de caixa IZZALOH HOME"), 1200);
+  save(appDir, "etiqueta-caixa-3d-100x50mm", doc(100, 50, body, "", "Etiqueta de caixa IZZALOH 3D"), 1200);
 }
 
 // 4) Cartão de agradecimento 90×50 mm (frente)
@@ -147,13 +147,13 @@ function save(dir, name, svg, width = 1200) {
   save(elementDir, "padrao-coracoes-rose", tile(colors.rose), 480);
   save(elementDir, "padrao-coracoes-linho", tile(colors.taupe, colors.linen), 480);
 
-  // Grade de pontos HOME (minimal, remete à camada da impressão 3D)
+  // Grade de pontos 3D (minimal, remete à camada da impressão 3D)
   const dots = [];
   for (let x = 20; x < 240; x += 40) for (let y = 20; y < 240; y += 40) dots.push(`<circle cx="${x}" cy="${y}" r="2.2" fill="${colors.taupe}"/>`);
   save(
     elementDir,
-    "padrao-grade-home",
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><title>Grade de pontos IZZALOH HOME</title>${dots.join("")}</svg>\n`,
+    "padrao-grade-3d",
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><title>Grade de pontos IZZALOH 3D</title>${dots.join("")}</svg>\n`,
     480,
   );
 

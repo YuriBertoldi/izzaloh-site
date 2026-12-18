@@ -27,7 +27,7 @@ export default function ReturnsPage() {
         Por higiene, a peça deve voltar <ToConfirm>sem uso, com etiqueta e na embalagem original, com o forro protetor intacto</ToConfirm>.
       </p>
 
-      <h2>Produtos IZZALOH HOME</h2>
+      <h2>Produtos IZZALOH 3D</h2>
       <p>
         Peças impressas em 3D têm linhas de camada visíveis, que são características do processo. Defeitos de fabricação (quebra, falha de impressão,
         medida diferente da anunciada) são trocados ou reembolsados. <ToConfirm>prazo e forma de envio da reposição</ToConfirm>

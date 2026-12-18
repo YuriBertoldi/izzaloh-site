@@ -7,7 +7,7 @@ export function absoluteUrl(path: string): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-export const defaultOgImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "IZZALOH — Lingerie e Home" };
+export const defaultOgImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "IZZALOH — Lingerie e 3D" };
 
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
   return {

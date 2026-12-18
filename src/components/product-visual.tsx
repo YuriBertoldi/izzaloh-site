@@ -22,14 +22,14 @@ export function ProductVisual({ product, priority = false, className = "" }: { p
     );
   }
 
-  const isHome = product.line === "home";
+  const is3d = product.line === "3d";
   return (
     <div
       role="img"
       aria-label={`${product.name}: foto em produção`}
-      className={`relative flex aspect-square w-full flex-col items-center justify-center gap-4 overflow-hidden ${isHome ? "bg-sand" : "bg-linen"} ${className}`}
+      className={`relative flex aspect-square w-full flex-col items-center justify-center gap-4 overflow-hidden ${is3d ? "bg-sand" : "bg-linen"} ${className}`}
       style={{
-        backgroundImage: `url(${asset(isHome ? "/brand/padrao-grade-home.svg" : "/brand/padrao-coracoes.svg")})`,
+        backgroundImage: `url(${asset(is3d ? "/brand/padrao-grade-3d.svg" : "/brand/padrao-coracoes.svg")})`,
         backgroundSize: "120px",
       }}
     >

@@ -78,7 +78,7 @@ export function wordmark({ size = 100, letterSpacing = 0.2 } = {}) {
   return { width, height, draw };
 }
 
-/** Assinatura da linha (LINGERIE / HOME) em sans geométrica, caixa alta, bem espaçada. */
+/** Assinatura da linha (LINGERIE / 3D) em sans geométrica, caixa alta, bem espaçada. */
 export function lineName(text, { size = 40, letterSpacing = 0.5 } = {}) {
   const word = textPath(sansFont, text, { size, x: 0, y: 0, letterSpacing });
   const offsetX = -word.box.x1;

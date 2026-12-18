@@ -6,7 +6,7 @@
 export const site = {
   name: "IZZALOH",
   legalName: null as string | null, // [CONFIRMAR] razão social / MEI
-  description: "IZZALOH é uma marca de família: lingerie de algodão confortável e, em breve, objetos funcionais para organizar a casa.",
+  description: "IZZALOH é uma marca de família: lingerie de algodão confortável e, em breve, peças funcionais e acessórios em impressão 3D.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "pt_BR",
   // Número público na bio do Instagram (@izzaloh_lingerie). [CONFIRMAR se continua o oficial]
@@ -33,7 +33,7 @@ export const site = {
 export const navigation = [
   { href: "/", label: "Início" },
   { href: "/lingerie/", label: "Lingerie" },
-  { href: "/home/", label: "Home" },
+  { href: "/3d/", label: "3D" },
   { href: "/sobre/", label: "Sobre" },
   { href: "/contato/", label: "Contato" },
 ] as const;
@@ -44,4 +44,4 @@ export const legalNavigation = [
   { href: "/termos-de-uso/", label: "Termos de uso" },
 ] as const;
 
-export const staticPages = ["/", "/lingerie/", "/home/", "/sobre/", "/contato/"] as const;
+export const staticPages = ["/", "/lingerie/", "/3d/", "/sobre/", "/contato/"] as const;

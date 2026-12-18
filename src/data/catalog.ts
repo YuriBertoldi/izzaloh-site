@@ -8,12 +8,12 @@
  * - `pending` lista o que a proprietária ainda precisa confirmar.
  */
 
-export type ProductLine = "lingerie" | "home";
+export type ProductLine = "lingerie" | "3d";
 
 export type ProductStatus =
   | "sob-consulta" // aparece no Instagram, disponibilidade a confirmar
   | "disponivel" // estoque e preço confirmados
-  | "em-breve"; // em desenvolvimento (linha HOME)
+  | "em-breve"; // em desenvolvimento (linha 3D)
 
 export interface ProductImage {
   src: string;
@@ -21,7 +21,7 @@ export interface ProductImage {
 }
 
 export interface Product {
-  code: string; // LING-### ou HOME-###
+  code: string; // LING-### ou 3D-###
   slug: string;
   line: ProductLine;
   category: string; // slug da categoria
@@ -53,10 +53,11 @@ export const categories: Category[] = [
   { slug: "sutias-e-bralettes", line: "lingerie", name: "Sutiãs e bralettes", description: "Sustentação leve e acabamento em renda." },
   { slug: "pijamas", line: "lingerie", name: "Pijamas e camisolas", description: "Para dormir com conforto." },
   { slug: "infantil", line: "lingerie", name: "Infantil", description: "Calcinhas infantis de algodão." },
-  { slug: "organizadores", line: "home", name: "Organizadores", description: "Maquiagem, joias, perfumes e gavetas." },
-  { slug: "cozinha", line: "home", name: "Cozinha", description: "Descanso de colher, suporte para esponja e sacolas." },
-  { slug: "utilidades", line: "home", name: "Utilidades domésticas", description: "Dispenser de sacos de lixo, ganchos e suportes." },
-  { slug: "personalizados", line: "home", name: "Personalizados", description: "Peças sob encomenda, nas cores da sua casa." },
+  { slug: "organizadores", line: "3d", name: "Organizadores", description: "Maquiagem, joias, perfumes e gavetas." },
+  { slug: "cozinha", line: "3d", name: "Cozinha", description: "Descanso de colher, suporte para esponja e sacolas." },
+  { slug: "utilidades", line: "3d", name: "Utilidades domésticas", description: "Dispenser de sacos de lixo, ganchos e suportes." },
+  { slug: "chaveiros-e-acessorios", line: "3d", name: "Chaveiros e acessórios", description: "Chaveiros, lembrancinhas e pequenos presentes." },
+  { slug: "personalizados", line: "3d", name: "Personalizados", description: "Peças sob encomenda: nomes, medidas e cores do seu jeito." },
 ];
 
 const noMarketplace = { shopee: null, mercadoLivre: null };
@@ -191,10 +192,10 @@ export const lineInfo: Record<ProductLine, { name: string; path: string; tagline
     path: "/lingerie/",
     tagline: "Algodão, renda e conforto para todos os dias.",
   },
-  home: {
-    name: "IZZALOH HOME",
-    path: "/home/",
-    tagline: "Organização bonita e funcional, feita em impressão 3D.",
+  "3d": {
+    name: "IZZALOH 3D",
+    path: "/3d/",
+    tagline: "Organizadores, utilidades e acessórios feitos em impressão 3D.",
   },
 };
 

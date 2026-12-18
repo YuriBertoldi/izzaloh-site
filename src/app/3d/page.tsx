@@ -9,10 +9,10 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import { asset } from "@/lib/asset";
 
 export const metadata = pageMetadata({
-  title: "IZZALOH HOME: organizadores e utilidades em impressão 3D",
+  title: "IZZALOH 3D: organizadores, utilidades e acessórios em impressão 3D",
   description:
-    "Organizadores de maquiagem, porta-joias, suportes para cozinha e utilidades domésticas impressos em 3D em PLA e PETG, nas cores preto, branco e bege.",
-  path: "/home/",
+    "Organizadores, porta-joias, utilidades de cozinha, chaveiros e acessórios impressos em 3D em PLA e PETG, nas cores preto, branco e bege.",
+  path: "/3d/",
 });
 
 const materials = [
@@ -28,39 +28,34 @@ const materials = [
   },
 ];
 
-export default function HomeLinePage() {
-  const categories = categoriesByLine("home");
-  const products = productsByLine("home");
+export default function Line3dPage() {
+  const categories = categoriesByLine("3d");
+  const products = productsByLine("3d");
   const crumbs = [
     { name: "Início", path: "/" },
-    { name: "Home", path: "/home/" },
+    { name: "3D", path: "/3d/" },
   ];
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <section className="bg-ink text-paper" style={{ backgroundImage: `url(${asset("/brand/padrao-grade-home.svg")})`, backgroundSize: "80px" }}>
+      <section className="bg-ink text-paper" style={{ backgroundImage: `url(${asset("/brand/padrao-grade-3d.svg")})`, backgroundSize: "80px" }}>
         <Container className="grid items-center gap-8 py-14 md:grid-cols-[1.3fr_1fr] md:py-20">
           <div>
             <div className="[&_*]:!text-paper/80">
               <Breadcrumbs items={crumbs} />
             </div>
             <p className="mt-6 font-label text-xs tracking-[0.3em] text-sand uppercase">Em breve</p>
-            <h1 className="mt-2 text-5xl md:text-6xl">{lineInfo.home.name}</h1>
+            <h1 className="mt-2 text-5xl md:text-6xl">{lineInfo["3d"].name}</h1>
             <p className="mt-4 max-w-lg text-lg text-paper/85">
-              Organizadores e utilidades para a casa, impressos em 3D em preto, branco e bege. Peças compactas, com medidas claras e acabamento
-              cuidadoso.
+              Organizadores, utilidades, chaveiros e acessórios impressos em 3D em preto, branco e bege. Peças compactas, com medidas claras e
+              acabamento cuidadoso.
             </p>
-            <ButtonLink
-              href={whatsappUrl("Olá! Quero ser avisada quando a linha IZZALOH HOME for lançada.")}
-              variant="light"
-              external
-              className="mt-8"
-            >
+            <ButtonLink href={whatsappUrl("Olá! Quero ser avisada quando a linha IZZALOH 3D for lançada.")} variant="light" external className="mt-8">
               <MessageCircle className="size-5" aria-hidden="true" /> Quero ser avisada
             </ButtonLink>
           </div>
-          <img src={asset("/brand/izzaloh-home-branco.svg")} alt="" className="mx-auto hidden w-64 md:block" width={280} height={240} />
+          <img src={asset("/brand/izzaloh-3d-branco.svg")} alt="" className="mx-auto hidden w-64 md:block" width={280} height={240} />
         </Container>
       </section>
 
@@ -123,9 +118,10 @@ export default function HomeLinePage() {
       <section className="py-20">
         <Container className="grid gap-8 rounded-3xl border border-line p-8 md:grid-cols-[1.5fr_1fr] md:items-center md:p-12">
           <SectionHeading eyebrow="Personalizados" title="Precisa de uma peça na medida?">
-            Conte o que você quer organizar, as medidas do espaço e a cor. Avaliamos se é possível produzir e passamos o orçamento pelo WhatsApp.
+            Conte o que você imagina: um organizador na medida do espaço, um chaveiro com nome ou outra peça, e a cor. Avaliamos se é possível
+            produzir e passamos o orçamento pelo WhatsApp.
           </SectionHeading>
-          <ButtonLink href={whatsappUrl("Olá! Gostaria de um orçamento de peça personalizada IZZALOH HOME.")} variant="whatsapp" external>
+          <ButtonLink href={whatsappUrl("Olá! Gostaria de um orçamento de peça personalizada IZZALOH 3D.")} variant="whatsapp" external>
             <MessageCircle className="size-5" aria-hidden="true" /> Pedir orçamento
           </ButtonLink>
         </Container>

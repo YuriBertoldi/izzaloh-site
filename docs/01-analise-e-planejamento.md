@@ -1,6 +1,7 @@
 # IZZALOH — Fase 1: Análise da marca e planejamento
 
 > Data da análise: 18/12/2026 · Fonte: perfil público https://www.instagram.com/izzaloh_lingerie/ (visto sem login, pelo Chrome).
+> **Atualização (18/12/2026):** a linha "IZZALOH HOME" foi renomeada para **IZZALOH 3D**, a pedido do usuário, para incluir chaveiros e outros acessórios além de itens para a casa.
 > Itens marcados **[CONFIRMAR]** dependem da proprietária. Nada aqui é dado comercial inventado.
 
 ---

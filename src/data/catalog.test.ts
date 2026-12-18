@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { categories, products } from "@/data/catalog";
 
 describe("catálogo", () => {
-  it("usa códigos internos únicos no padrão da linha (LING-### / HOME-###)", () => {
+  it("usa códigos internos únicos no padrão da linha (LING-### / 3D-###)", () => {
     const codes = products.map((product) => product.code);
     expect(new Set(codes).size).toBe(codes.length);
     for (const product of products) {
-      const prefix = product.line === "lingerie" ? "LING" : "HOME";
+      const prefix = product.line === "lingerie" ? "LING" : "3D";
       expect(product.code).toMatch(new RegExp(`^${prefix}-\\d{3}$`));
     }
   });

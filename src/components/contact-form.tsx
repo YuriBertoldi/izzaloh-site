@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
 import { contactMessage, validateContact, whatsappUrl, type ContactMessage } from "@/lib/whatsapp";
 
-const subjects = ["Dúvida sobre produto", "Pedido / compra", "Troca ou devolução", "Peça personalizada (HOME)", "Outro assunto"];
+const subjects = ["Dúvida sobre produto", "Pedido / compra", "Troca ou devolução", "Peça personalizada (3D)", "Outro assunto"];
 
 /** Formulário sem servidor: valida, monta a mensagem e abre o WhatsApp. Nada é armazenado. */
 export function ContactForm() {

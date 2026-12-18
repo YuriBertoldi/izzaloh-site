@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
   const category = findCategory(product.category);
   const crumbs = [
     { name: "Início", path: "/" },
-    { name: product.line === "lingerie" ? "Lingerie" : "Home", path: line.path },
+    { name: product.line === "lingerie" ? "Lingerie" : "3D", path: line.path },
     { name: product.name, path: productPath(product) },
   ];
   const related = products.filter((item) => item.line === product.line && item.code !== product.code).slice(0, 3);
@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
     ["Material", product.material ?? "A confirmar"],
     ["Cores", product.colors.length ? product.colors.join(", ") : "A confirmar"],
     ["Tamanhos", product.sizes.length ? product.sizes.join(", ") : "Consulte pelo WhatsApp"],
-    ...(product.line === "home" ? [["Dimensões", product.dimensions ?? "A confirmar"] as [string, string]] : []),
+    ...(product.line === "3d" ? [["Dimensões", product.dimensions ?? "A confirmar"] as [string, string]] : []),
   ];
 
   return (

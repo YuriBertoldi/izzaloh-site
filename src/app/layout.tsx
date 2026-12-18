@@ -19,7 +19,7 @@ const jost = Jost({ variable: "--font-jost", subsets: ["latin"], weight: ["400",
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${site.url}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`),
-  title: { default: "IZZALOH | Lingerie e Home", template: "%s | IZZALOH" },
+  title: { default: "IZZALOH | Lingerie e 3D", template: "%s | IZZALOH" },
   description: site.description,
   applicationName: site.name,
   openGraph: { siteName: site.name, locale: site.locale, type: "website" },

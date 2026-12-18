@@ -5,9 +5,9 @@
 ## O que foi feito
 - Projeto **Next.js 16.5.3 + React 19 + TypeScript + Tailwind 4 + Lucide**, com **exportação estática** (`out/`), compatível com GitHub Pages.
 - 14 páginas geradas:
-  - `/`: hero, apresentação, as duas linhas, produtos em destaque, prévia da HOME, "como comprar" e Instagram
+  - `/`: hero, apresentação, as duas linhas, produtos em destaque, prévia da 3D, "como comprar" e Instagram
   - `/lingerie/`: categorias com âncoras, produtos por categoria, galeria (link para o Instagram)
-  - `/home/`: categorias, explicação de impressão 3D (PLA × PETG, limites da A1 Mini), personalizados, "quero ser avisada"
+  - `/3d/`: categorias, explicação de impressão 3D (PLA × PETG, limites da A1 Mini), personalizados, "quero ser avisada"
   - `/produtos/[slug]/`: 6 produtos LING com ficha técnica, botão de WhatsApp com mensagem pronta (nome + código) e botões de marketplace que só aparecem quando houver link
   - `/sobre/`, `/contato/` (formulário que valida e abre o WhatsApp, sem guardar nada)
   - `/politica-de-privacidade/`, `/trocas-e-devolucoes/`, `/termos-de-uso/`, com aviso de **texto provisório** e trechos `[a confirmar]` destacados
@@ -31,7 +31,7 @@
 ## Regras de conteúdo aplicadas
 - **Produtos:** só os 6 que aparecem no Instagram (`source` registra a publicação de origem). Nenhum preço, tamanho ou estoque foi inventado.
 - **Fotos:** nenhuma foto do Instagram foi usada, porque o direito de uso não foi confirmado. No lugar delas aparece um marcador "Foto em produção" na identidade da linha.
-- **Linha HOME:** aparece como "em breve", sem produtos (eles entram na Fase 6, com licença verificada).
+- **Linha 3D:** aparece como "em breve", sem produtos (eles entram na Fase 6, com licença verificada).
 - **Shopee e Mercado Livre:** aparecem como "em breve", sem links falsos.
 
 ## Verificação realizada
@@ -50,7 +50,7 @@
 **Não verificado ainda:** Lighthouse (performance e acessibilidade automatizadas) e o comportamento com `NEXT_PUBLIC_BASE_PATH` (subpasta do GitHub Pages). Ficam para as Fases 5 e 10.
 
 ## Problemas encontrados e corrigidos
-1. **Prefetch 404 no export estático do Next 16.5:** o build grava `home/__next.home/__PAGE__.txt`, mas o navegador pede `home/__next.home.__PAGE__.txt`. Criei o pós-build `scripts/flatten-segment-prefetch.mjs`.
+1. **Prefetch 404 no export estático do Next 16.5:** o build grava `lingerie/__next.lingerie/__PAGE__.txt`, mas o navegador pede `lingerie/__next.lingerie.__PAGE__.txt`. Criei o pós-build `scripts/flatten-segment-prefetch.mjs`.
 2. **Menu mobile transparente:** o `backdrop-blur` do cabeçalho prendia o menu `fixed` dentro dele. O menu foi movido para fora do `<header>`.
 3. **Open Graph:** as páginas internas perdiam a imagem quando definiam `openGraph`. A imagem agora é declarada explicitamente.
 4. **Lucide 1.x não tem mais o ícone do Instagram:** criei `InstagramIcon` próprio, no mesmo estilo de traço.

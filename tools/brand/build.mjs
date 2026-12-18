@@ -19,7 +19,7 @@ const MARGIN = 24;
 function vertical({ compact = false, line, color, lineColor }) {
   const mark = monogram({ size: 260, compact, weight: compact ? 0.008 : 0.012 });
   const word = wordmark({ size: 92 });
-  const sub = line ? lineName(line, { size: 26, letterSpacing: 0.62 }) : null;
+  const sub = line ? lineName(line, lineStyle(line, 26)) : null;
   const width = Math.max(mark.width, word.width, sub ? sub.width : 0) + MARGIN * 2;
   let y = MARGIN;
   const parts = [];
@@ -40,7 +40,7 @@ function vertical({ compact = false, line, color, lineColor }) {
 function horizontal({ compact = false, line, color, lineColor }) {
   const mark = monogram({ size: 200, compact, weight: compact ? 0.008 : 0.014 });
   const word = wordmark({ size: 84 });
-  const sub = line ? lineName(line, { size: 22, letterSpacing: 0.62 }) : null;
+  const sub = line ? lineName(line, lineStyle(line, 22)) : null;
   const textBlock = word.height + (sub ? 24 + sub.height : 0);
   const height = Math.max(mark.height, textBlock) + MARGIN * 2;
   const ruleX = MARGIN + mark.width + 34;
@@ -81,6 +81,11 @@ function icon({ compact = true, background, foreground, shape = "circle", size =
   return svgDocument({ width: size, height: size, body, defs, title: "IZZALOH" });
 }
 
+/** Nomes curtos (3D) ficam maiores e menos espaçados para ter o mesmo peso visual de LINGERIE. */
+function lineStyle(line, size) {
+  return line.length <= 3 ? { size: size * 1.35, letterSpacing: 0.3 } : { size, letterSpacing: 0.62 };
+}
+
 function title(line) {
   return line ? `IZZALOH ${line}` : "IZZALOH";
 }
@@ -107,23 +112,23 @@ for (const [suffix, color] of variants) {
   out(`lingerie/izzaloh-lingerie-horizontal-${suffix}`, horizontal({ color, line: "LINGERIE", lineColor }));
 }
 
-// IZZALOH HOME — monograma compacto, preto/branco/taupe, sem degradê
-const homeVariants = [
+// IZZALOH 3D — monograma compacto, preto/branco/taupe, sem degradê
+const variants3d = [
   ["preto", colors.ink],
   ["branco", colors.paper],
   ["taupe", colors.taupe],
 ];
-for (const [suffix, color] of homeVariants) {
-  out(`home/izzaloh-home-${suffix}`, vertical({ color, compact: true, line: "HOME" }));
-  out(`home/izzaloh-home-horizontal-${suffix}`, horizontal({ color, compact: true, line: "HOME" }));
+for (const [suffix, color] of variants3d) {
+  out(`3d/izzaloh-3d-${suffix}`, vertical({ color, compact: true, line: "3D" }));
+  out(`3d/izzaloh-3d-horizontal-${suffix}`, horizontal({ color, compact: true, line: "3D" }));
 }
 
 // Ícones / avatares
 const iconOut = (name, svg, widths) => writeSvgAndPng(path.join(iconDir, name), svg, widths);
 iconOut("avatar-izzaloh", icon({ background: "gradient", foreground: colors.paper, compact: false }), [1024]);
 iconOut("avatar-lingerie", icon({ background: "gradient", foreground: colors.paper, compact: true }), [1024]);
-iconOut("avatar-home", icon({ background: colors.ink, foreground: colors.paper }), [1024]);
-iconOut("avatar-home-areia", icon({ background: colors.sand, foreground: colors.ink }), [1024]);
+iconOut("avatar-3d", icon({ background: colors.ink, foreground: colors.paper }), [1024]);
+iconOut("avatar-3d-areia", icon({ background: colors.sand, foreground: colors.ink }), [1024]);
 iconOut("favicon", icon({ background: "gradient", foreground: colors.paper, shape: "square", size: 64 }), [32, 192, 512]);
 iconOut("apple-touch-icon", icon({ background: "gradient", foreground: colors.paper, shape: "square", size: 180 }), [180]);
 
