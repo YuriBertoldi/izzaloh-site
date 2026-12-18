@@ -4,7 +4,7 @@ Site institucional e vitrine da marca **IZZALOH**, com as linhas **LINGERIE** e 
 Não há checkout próprio: a compra é direcionada para o WhatsApp e, quando as lojas existirem, para a Shopee e o Mercado Livre.
 
 - **Stack:** Next.js 16 (App Router, exportação estática) · React 19 · TypeScript · Tailwind CSS 4 · Lucide · Vitest
-- **Hospedagem prevista:** GitHub Pages (gratuito), com domínio próprio
+- **Publicado em:** https://yuribertoldi.github.io/izzaloh-site/ (GitHub Pages; domínio próprio a definir)
 - **Identidade visual:** [`brand/`](brand/) (logos, ícones, tokens, etiquetas e manual em `brand/manual/index.html`)
 
 ## Requisitos
@@ -58,7 +58,7 @@ docs/                  análise, identidade, site e publicação
 
 ## Publicação
 
-Veja [`docs/04-publicacao.md`](docs/04-publicacao.md) (GitHub Actions + GitHub Pages + DNS). O documento é criado na Fase 5.
+Veja [`docs/04-publicacao.md`](docs/04-publicacao.md) (GitHub Actions + GitHub Pages + DNS).
 
 ## Observação técnica
 
