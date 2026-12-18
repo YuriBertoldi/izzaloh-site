@@ -1,7 +1,7 @@
 # IZZALOH — Fase 6: pesquisa de domínio
 
 > Pesquisa feita em 18/12/2026. **Decisão (18/12/2026):** o usuário autorizou registrar `izzaloh.com.br` por 2 anos (R$ 76,00). O registro e o pagamento são feitos pelo próprio usuário.
-> **Nenhum domínio foi registrado e nenhum pagamento foi feito.** O registro depende da sua autorização e só você pode fazê-lo, porque exige CPF ou CNPJ, uma conta no Registro.br e o pagamento.
+> **Status:** `izzaloh.com.br` registrado pelo usuário em 18/12/2026, válido até 18/12/2028. O site está no ar em https://www.izzaloh.com.br/. DNS e validação em [04-publicacao.md](04-publicacao.md#domínio-próprio-concluído-em-18122026).
 
 ## Disponibilidade (consulta oficial do Registro.br)
 | Domínio | Situação | Observação |
