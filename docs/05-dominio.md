@@ -1,6 +1,7 @@
 # IZZALOH — Fase 6: pesquisa de domínio
 
-> Pesquisa feita em 18/12/2026. **Nenhum domínio foi registrado e nenhum pagamento foi feito.** O registro depende da sua autorização e só você pode fazê-lo, porque exige CPF ou CNPJ, uma conta no Registro.br e o pagamento.
+> Pesquisa feita em 18/12/2026. **Decisão (18/12/2026):** o usuário autorizou registrar `izzaloh.com.br` por 2 anos (R$ 76,00). O registro e o pagamento são feitos pelo próprio usuário.
+> **Nenhum domínio foi registrado e nenhum pagamento foi feito.** O registro depende da sua autorização e só você pode fazê-lo, porque exige CPF ou CNPJ, uma conta no Registro.br e o pagamento.
 
 ## Disponibilidade (consulta oficial do Registro.br)
 | Domínio | Situação | Observação |
