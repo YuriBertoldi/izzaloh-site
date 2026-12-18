@@ -1,0 +1,20 @@
+{
+  "name": "izzaloh-brand-tools",
+  "version": "1.0.0",
+  "description": "Gera logotipos, ícones e etiquetas da IZZALOH",
+  "scripts": {
+    "build": "node build.mjs && node labels.mjs",
+    "site": "node site-assets.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/italianno": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^2.0.2"
+  },
+  "private": "true"
+}

@@ -1,0 +1,32 @@
+﻿/* Tokens de design IZZALOH — compatível com Tailwind CSS v4 (@theme) e CSS puro. */
+@theme {
+  --color-coral: #f5576c;
+  --color-rose: #d14fa0;
+  --color-violet: #9150e8;
+  --color-rose-deep: #b83a86;
+
+  --color-ink: #151515;
+  --color-paper: #ffffff;
+  --color-linen: #f7f3ee;
+  --color-sand: #e6d9c6;
+  --color-taupe: #a8957c;
+  --color-stone: #6b6560;
+  --color-line: #e4ded6;
+  --color-whatsapp: #146c3b;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --tracking-wordmark: 0.2em;
+  --tracking-line: 0.6em;
+  --tracking-eyebrow: 0.3em;
+}
+
+:root {
+  --gradient-brand: linear-gradient(90deg, #f5576c 0%, #d14fa0 50%, #9150e8 100%);
+}

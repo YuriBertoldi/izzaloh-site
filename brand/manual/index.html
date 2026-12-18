@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de identidade visual · IZZALOH</title>
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Inter:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral:#F5576C; --rose:#D14FA0; --violet:#9150E8; --rose-deep:#B83A86;
+    --ink:#151515; --paper:#FFFFFF; --linen:#F7F3EE; --sand:#E6D9C6; --taupe:#A8957C; --stone:#6B6560; --line:#E4DED6;
+    --gradient:linear-gradient(90deg,#F5576C 0%,#D14FA0 50%,#9150E8 100%);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--ink); background:var(--paper); line-height:1.6; }
+  header.cover { min-height:72vh; display:grid; place-items:center; text-align:center; background:var(--linen); padding:48px 24px; position:relative; }
+  header.cover::after { content:""; position:absolute; left:0; right:0; bottom:0; height:6px; background:var(--gradient); }
+  header.cover img { width:min(360px,70vw); }
+  .eyebrow { font-family:Jost,sans-serif; letter-spacing:.3em; text-transform:uppercase; font-size:12px; color:var(--stone); }
+  nav.toc { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); overflow-x:auto; white-space:nowrap; padding:12px 24px; font-family:Jost,sans-serif; font-size:13px; letter-spacing:.08em; }
+  nav.toc a { color:var(--stone); text-decoration:none; margin-right:20px; }
+  nav.toc a:hover { color:var(--rose-deep); }
+  main { max-width:1120px; margin:0 auto; padding:0 24px 96px; }
+  section { padding:72px 0 8px; border-bottom:1px solid var(--line); }
+  h1,h2,h3 { font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; line-height:1.15; margin:0 0 16px; }
+  h2 { font-size:clamp(32px,5vw,48px); }
+  h3 { font-size:24px; margin-top:32px; }
+  p.lead { font-size:18px; color:var(--stone); max-width:720px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+  .grid.wide { grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); }
+  figure { margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--paper); }
+  figure .stage { display:grid; place-items:center; padding:28px; min-height:200px; }
+  figure .stage img { max-width:100%; max-height:220px; }
+  figure figcaption { font-size:13px; color:var(--stone); padding:10px 14px; border-top:1px solid var(--line); }
+  figure figcaption code { font-size:12px; color:var(--ink); }
+  .bg-linen { background:var(--linen); } .bg-ink { background:var(--ink); } .bg-gradient { background:var(--gradient); } .bg-sand { background:var(--sand); }
+  .checker { background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/20px 20px; }
+  .swatch { border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .swatch .chip { height:120px; }
+  .swatch .meta { padding:12px 14px; font-size:13px; }
+  .swatch .meta strong { display:block; font-family:Jost,sans-serif; letter-spacing:.08em; font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:16px 0; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-family:Jost,sans-serif; font-weight:500; letter-spacing:.06em; font-size:12px; text-transform:uppercase; color:var(--stone); }
+  .type-sample { border:1px solid var(--line); border-radius:12px; padding:24px; margin:12px 0; }
+  .type-sample .big { font-size:44px; line-height:1.1; }
+  .tag { display:inline-block; font-size:12px; padding:2px 10px; border-radius:999px; background:var(--linen); color:var(--stone); margin-right:6px; }
+  .ok { color:#146C3B; font-weight:600; } .no { color:#B3261E; font-weight:600; }
+  .dont .stage { position:relative; }
+  .dont .stage::after { content:"✕"; position:absolute; top:10px; right:14px; color:#B3261E; font-size:20px; font-weight:700; }
+  .pending { background:#FFF7E6; border:1px solid #F1D39B; border-radius:12px; padding:16px 20px; }
+  ul.clean { padding-left:20px; } ul.clean li { margin:6px 0; }
+  .two { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  .card { border:1px solid var(--line); border-radius:12px; padding:20px 24px; }
+  .card.lingerie { border-top:4px solid var(--rose); } .card.home { border-top:4px solid var(--ink); }
+  footer { text-align:center; font-size:13px; color:var(--stone); padding:40px 24px; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div>
+    <img src="../logo/izzaloh/izzaloh-principal-gradiente.svg" alt="Logotipo IZZALOH">
+    <p class="eyebrow" style="margin-top:32px">Manual de identidade visual · versão 1.0 · dezembro de 2026</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Seções">
+  <a href="#essencia">Essência</a><a href="#arquitetura">Arquitetura</a><a href="#logo">Logotipo</a><a href="#versoes">Versões</a>
+  <a href="#linhas">Lingerie e Home</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#elementos">Elementos</a>
+  <a href="#usos">Usos incorretos</a><a href="#aplicacoes">Aplicações</a><a href="#fotografia">Fotografia</a><a href="#voz">Tom de voz</a><a href="#pendencias">Pendências</a>
+</nav>
+
+<main>
+
+<section id="essencia">
+  <p class="eyebrow">01 · Essência</p>
+  <h2>Uma marca de família que cuida do dia a dia</h2>
+  <p class="lead">A IZZALOH nasceu vendendo lingerie de algodão pelo Instagram e pelo WhatsApp. Agora ganha uma segunda linha, de objetos de organização para a casa. O que une as duas é o cuidado com o que é íntimo, pessoal e cotidiano, feito com capricho.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Elegância</h3><p>Serifa clássica, espaço em branco, poucos elementos por peça.</p></div>
+    <div class="card"><h3 style="margin-top:0">Feminilidade</h3><p>O monograma caligráfico e o coração, herdados do logo original.</p></div>
+    <div class="card"><h3 style="margin-top:0">Organização</h3><p>Grid rígido, medidas sempre informadas, fotos limpas.</p></div>
+    <div class="card"><h3 style="margin-top:0">Confiança</h3><p>Informação clara (composição, material, tamanho) e atendimento próximo.</p></div>
+  </div>
+</section>
+
+<section id="arquitetura">
+  <p class="eyebrow">02 · Arquitetura de marca</p>
+  <h2>Uma marca-mãe, duas linhas</h2>
+  <p class="lead">A marca é uma só, IZZALOH. As linhas assinam embaixo do nome. O que muda entre elas é a cor e o clima das fotos; o monograma, o wordmark, o grid e o tom de voz são os mesmos.</p>
+  <div class="two">
+    <div class="card lingerie">
+      <h3 style="margin-top:0">IZZALOH LINGERIE</h3>
+      <ul class="clean"><li>Monograma caligráfico (script)</li><li>Degradê coral → rosa → violeta</li><li>Fundos claros e quentes (linho)</li><li>Fotos que mostram o tecido, a renda e o caimento</li></ul>
+    </div>
+    <div class="card home">
+      <h3 style="margin-top:0">IZZALOH HOME</h3>
+      <ul class="clean"><li>Monograma compacto (serifa itálica)</li><li>Preto, branco e bege, <strong>sem degradê</strong></li><li>Fundo branco ou areia, grade de pontos</li><li>Fotos que mostram medidas, encaixe e uso</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="logo">
+  <p class="eyebrow">03 · Logotipo</p>
+  <h2>Monograma IL com coração + wordmark</h2>
+  <p class="lead">O monograma preserva o que já é reconhecido: as iniciais <em>I</em> e <em>L</em> entrelaçadas em caligrafia e o coração no alto. O traço foi reforçado para continuar legível no celular. O wordmark IZZALOH usa serifa de alto contraste com espaçamento de 0,2 em.</p>
+  <div class="grid wide">
+    <figure><div class="stage bg-linen"><img src="../logo/izzaloh/izzaloh-principal-preto.svg" alt="Logo principal preto"></div><figcaption><strong>Principal (vertical)</strong>: uso preferencial. <code>izzaloh-principal-*</code></figcaption></figure>
+    <figure><div class="stage"><img src="../logo/izzaloh/izzaloh-horizontal-gradiente.svg" alt="Logo horizontal"></div><figcaption><strong>Horizontal</strong>: cabeçalho do site, banners, e-mail. <code>izzaloh-horizontal-*</code></figcaption></figure>
+    <figure><div class="stage"><img src="../logo/izzaloh/izzaloh-monograma-gradiente.svg" alt="Monograma"></div><figcaption><strong>Reduzida: monograma script</strong>, a partir de 48 px. <code>izzaloh-monograma-*</code></figcaption></figure>
+    <figure><div class="stage"><img src="../logo/izzaloh/izzaloh-monograma-compacto-preto.svg" alt="Monograma compacto" style="max-height:140px"></div><figcaption><strong>Reduzida: monograma compacto</strong>, para favicon, carimbo, gravação 3D e tamanhos de 16 a 48 px. <code>izzaloh-monograma-compacto-*</code></figcaption></figure>
+  </div>
+  <h3>Área de proteção e tamanho mínimo</h3>
+  <table>
+    <tr><th>Regra</th><th>Valor</th></tr>
+    <tr><td>Área de proteção</td><td>Ao redor do logo, deixe livre no mínimo a <strong>altura da letra O</strong> do wordmark. Nenhum texto ou borda entra nessa área.</td></tr>
+    <tr><td>Logo principal</td><td>Mínimo de 24 mm impresso / 120 px de largura na tela</td></tr>
+    <tr><td>Logo horizontal</td><td>Mínimo de 35 mm / 160 px de largura</td></tr>
+    <tr><td>Monograma script</td><td>Mínimo de 12 mm / 48 px</td></tr>
+    <tr><td>Monograma compacto</td><td>Mínimo de 5 mm / 16 px (favicon)</td></tr>
+  </table>
+</section>
+
+<section id="versoes">
+  <p class="eyebrow">04 · Versões e fundos</p>
+  <h2>Cada fundo pede uma versão</h2>
+  <div class="grid">
+    <figure><div class="stage"><img src="../logo/izzaloh/izzaloh-principal-gradiente.svg" alt=""></div><figcaption>Degradê sobre branco ou linho</figcaption></figure>
+    <figure><div class="stage bg-linen"><img src="../logo/izzaloh/izzaloh-principal-preto.svg" alt=""></div><figcaption>Preto sobre fundos claros (mono)</figcaption></figure>
+    <figure><div class="stage bg-gradient"><img src="../logo/izzaloh/izzaloh-principal-branco.svg" alt=""></div><figcaption>Branco sobre o degradê</figcaption></figure>
+    <figure><div class="stage bg-ink"><img src="../logo/izzaloh/izzaloh-principal-branco.svg" alt=""></div><figcaption>Branco sobre preto ou foto escura</figcaption></figure>
+  </div>
+  <h3>Avatares (Instagram, Shopee, Mercado Livre, WhatsApp)</h3>
+  <div class="grid">
+    <figure><div class="stage checker"><img src="../icons/avatar-izzaloh.svg" alt="" style="max-height:160px"></div><figcaption>Marca-mãe / LINGERIE: <code>avatar-izzaloh</code></figcaption></figure>
+    <figure><div class="stage checker"><img src="../icons/avatar-lingerie.svg" alt="" style="max-height:160px"></div><figcaption>Alternativa compacta: <code>avatar-lingerie</code></figcaption></figure>
+    <figure><div class="stage checker"><img src="../icons/avatar-home.svg" alt="" style="max-height:160px"></div><figcaption>HOME: <code>avatar-home</code></figcaption></figure>
+    <figure><div class="stage checker"><img src="../icons/avatar-home-areia.svg" alt="" style="max-height:160px"></div><figcaption>HOME, versão clara: <code>avatar-home-areia</code></figcaption></figure>
+  </div>
+</section>
+
+<section id="linhas">
+  <p class="eyebrow">05 · Identidade das linhas</p>
+  <h2>LINGERIE e HOME</h2>
+  <div class="grid wide">
+    <figure><div class="stage bg-linen"><img src="../logo/lingerie/izzaloh-lingerie-gradiente.svg" alt="IZZALOH LINGERIE"></div><figcaption><code>izzaloh-lingerie-*</code> (gradiente · preto · branco)</figcaption></figure>
+    <figure><div class="stage"><img src="../logo/lingerie/izzaloh-lingerie-horizontal-gradiente.svg" alt=""></div><figcaption><code>izzaloh-lingerie-horizontal-*</code></figcaption></figure>
+    <figure><div class="stage"><img src="../logo/home/izzaloh-home-preto.svg" alt="IZZALOH HOME"></div><figcaption><code>izzaloh-home-*</code> (preto · branco · taupe)</figcaption></figure>
+    <figure><div class="stage bg-sand"><img src="../logo/home/izzaloh-home-horizontal-preto.svg" alt=""></div><figcaption><code>izzaloh-home-horizontal-*</code> sobre areia</figcaption></figure>
+  </div>
+</section>
+
+<section id="cores">
+  <p class="eyebrow">06 · Paleta</p>
+  <h2>Cores</h2>
+  <p class="lead">As cores do degradê foram aproximadas a partir do logo atual no Instagram. Se existir o arquivo original, ajustamos para os valores exatos.</p>
+  <h3>Marca e LINGERIE</h3>
+  <div class="grid">
+    <div class="swatch"><div class="chip" style="background:var(--gradient)"></div><div class="meta"><strong>DEGRADÊ</strong>#F5576C → #D14FA0 → #9150E8<br>Assinatura. Use em faixas, avatares, tags e no logo.</div></div>
+    <div class="swatch"><div class="chip" style="background:#F5576C"></div><div class="meta"><strong>CORAL</strong>#F5576C · RGB 245 87 108<br>Só decorativa (contraste 3,3:1 com branco)</div></div>
+    <div class="swatch"><div class="chip" style="background:#D14FA0"></div><div class="meta"><strong>ROSE</strong>#D14FA0 · RGB 209 79 160<br>Ícones e detalhes; texto só em tamanho grande</div></div>
+    <div class="swatch"><div class="chip" style="background:#9150E8"></div><div class="meta"><strong>VIOLETA</strong>#9150E8 · RGB 145 80 232<br>Contraste 4,7:1 com branco</div></div>
+    <div class="swatch"><div class="chip" style="background:#B83A86"></div><div class="meta"><strong>ROSE PROFUNDO</strong>#B83A86<br>Botões e links com texto branco (5,3:1, AA)</div></div>
+  </div>
+  <h3>Neutros e HOME</h3>
+  <div class="grid">
+    <div class="swatch"><div class="chip" style="background:#151515"></div><div class="meta"><strong>INK</strong>#151515<br>Texto, logo preto, HOME</div></div>
+    <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><strong>PAPER</strong>#FFFFFF<br>Fundo principal</div></div>
+    <div class="swatch"><div class="chip" style="background:#F7F3EE"></div><div class="meta"><strong>LINHO</strong>#F7F3EE<br>Fundo suave de seções</div></div>
+    <div class="swatch"><div class="chip" style="background:#E6D9C6"></div><div class="meta"><strong>AREIA</strong>#E6D9C6<br>Bege HOME</div></div>
+    <div class="swatch"><div class="chip" style="background:#A8957C"></div><div class="meta"><strong>TAUPE</strong>#A8957C<br>Filetes e detalhes (não usar em texto pequeno)</div></div>
+    <div class="swatch"><div class="chip" style="background:#6B6560"></div><div class="meta"><strong>STONE</strong>#6B6560<br>Texto secundário (5,7:1 com branco)</div></div>
+  </div>
+  <p>Arquivos: <code>brand/tokens/tokens.json</code> e <code>brand/tokens/tokens.css</code> (pronto para Tailwind v4).</p>
+</section>
+
+<section id="tipografia">
+  <p class="eyebrow">07 · Tipografia</p>
+  <h2>Três famílias, todas gratuitas para uso comercial</h2>
+  <p class="lead">Todas são Google Fonts com licença SIL Open Font License, livres para site, embalagem e anúncios.</p>
+  <div class="type-sample"><span class="tag">Títulos e wordmark</span><div class="big" style="font-family:'Cormorant Garamond';font-weight:600">Conforto que se sente</div><p>Cormorant Garamond 500/600: títulos, nomes de coleção e preços em destaque.</p></div>
+  <div class="type-sample"><span class="tag">Assinaturas, menus, botões</span><div class="big" style="font-family:Jost;letter-spacing:.3em;font-size:28px">LINGERIE · HOME</div><p>Jost 400/500 em caixa alta, com espaçamento de 0,3 a 0,6 em: nomes de linha, menus, botões e etiquetas.</p></div>
+  <div class="type-sample"><span class="tag">Texto corrido</span><p style="font-size:18px;margin:0">Calcinha de algodão com cós de renda dupla, toque macio e costura reforçada. Inter 400/500/600: descrições, fichas técnicas e políticas.</p></div>
+  <p>O script (Pinyon Script) aparece <strong>somente no monograma</strong>, já convertido em vetor. Não use script em textos.</p>
+</section>
+
+<section id="elementos">
+  <p class="eyebrow">08 · Elementos gráficos</p>
+  <h2>Coração, filete, faixa e padrões</h2>
+  <div class="grid">
+    <figure><div class="stage"><img src="../elementos/coracao-rose.svg" alt="" style="width:80px"></div><figcaption><strong>Coração</strong>: marcador de lista, favoritos, selo. Sempre pequeno.</figcaption></figure>
+    <figure><div class="stage"><img src="../elementos/faixa-degrade.svg" alt="" style="width:100%"></div><figcaption><strong>Faixa degradê</strong>: rodapé de cartões, topo do site, banner.</figcaption></figure>
+    <figure><div class="stage" style="background:url(../elementos/padrao-coracoes-linho.svg) 0 0/120px"></div><figcaption><strong>Padrão de corações</strong>: papel de seda, fundo de banner (LINGERIE).</figcaption></figure>
+    <figure><div class="stage" style="background:url(../elementos/padrao-grade-home.svg) 0 0/120px"></div><figcaption><strong>Grade de pontos</strong>: fundo da linha HOME, lembra a malha de impressão.</figcaption></figure>
+  </div>
+  <p>Filete: linha de 1 a 2 px em taupe ou na cor do logo, para separar o monograma do wordmark e dividir blocos de informação.</p>
+</section>
+
+<section id="usos">
+  <p class="eyebrow">09 · Usos incorretos</p>
+  <h2>O que não fazer</h2>
+  <div class="grid">
+    <figure class="dont"><div class="stage"><img src="../logo/izzaloh/izzaloh-principal-preto.svg" alt="" style="transform:scaleX(1.5);max-height:140px"></div><figcaption>Não distorcer nem esticar</figcaption></figure>
+    <figure class="dont"><div class="stage"><img src="../logo/izzaloh/izzaloh-principal-preto.svg" alt="" style="transform:rotate(-12deg);max-height:160px"></div><figcaption>Não girar</figcaption></figure>
+    <figure class="dont"><div class="stage" style="background:#2E7D32"><img src="../logo/izzaloh/izzaloh-principal-gradiente.svg" alt="" style="max-height:160px"></div><figcaption>Não usar o degradê sobre fundo colorido</figcaption></figure>
+    <figure class="dont"><div class="stage"><img src="../logo/home/izzaloh-home-preto.svg" alt="" style="max-height:160px;filter:hue-rotate(0deg) drop-shadow(0 6px 6px rgba(0,0,0,.45))"></div><figcaption>Não aplicar sombra, brilho ou contorno</figcaption></figure>
+  </div>
+  <ul class="clean">
+    <li>Não aplicar o degradê na linha HOME.</li>
+    <li>Não reescrever o nome em outra fonte nem trocar a grafia: IZZALOH, com dois Z.</li>
+    <li>Não colocar o logo sobre foto com muitos detalhes sem uma área lisa por trás.</li>
+    <li>Não usar o monograma script abaixo de 48 px: use o compacto.</li>
+  </ul>
+</section>
+
+<section id="aplicacoes">
+  <p class="eyebrow">10 · Aplicações</p>
+  <h2>Etiquetas e embalagens</h2>
+  <p class="lead">Modelos em tamanho real (SVG em milímetros) para gráfica ou impressão em casa. Os campos entre colchetes são preenchidos por produto.</p>
+  <div class="grid">
+    <figure><div class="stage bg-linen"><img src="../aplicacoes/tag-lingerie-frente.svg" alt="" style="max-height:260px"></div><figcaption>Tag 50×90 mm: frente</figcaption></figure>
+    <figure><div class="stage bg-linen"><img src="../aplicacoes/tag-lingerie-verso.svg" alt="" style="max-height:260px"></div><figcaption>Tag 50×90 mm: verso com código, tamanho, cor, composição e lavagem</figcaption></figure>
+    <figure><div class="stage bg-linen"><img src="../aplicacoes/selo-lingerie-50mm.svg" alt="" style="max-height:180px"></div><figcaption>Selo adesivo Ø50 mm: LINGERIE</figcaption></figure>
+    <figure><div class="stage bg-linen"><img src="../aplicacoes/selo-home-50mm.svg" alt="" style="max-height:180px"></div><figcaption>Selo adesivo Ø50 mm: HOME</figcaption></figure>
+    <figure><div class="stage bg-linen"><img src="../aplicacoes/etiqueta-caixa-home-100x50mm.svg" alt=""></div><figcaption>Etiqueta de caixa HOME 100×50 mm (cabe em etiqueta térmica 100×50)</figcaption></figure>
+    <figure><div class="stage bg-linen"><img src="../aplicacoes/cartao-agradecimento-90x50mm.svg" alt=""></div><figcaption>Cartão de agradecimento 90×50 mm (tamanho de cartão de visita)</figcaption></figure>
+  </div>
+  <h3>Embalagem recomendada</h3>
+  <table>
+    <tr><th></th><th>LINGERIE</th><th>HOME</th></tr>
+    <tr><td>Primária</td><td>Saquinho de papel de seda branco + selo degradê</td><td>Saco plástico fino ou papel kraft + selo preto</td></tr>
+    <tr><td>Envio</td><td>Envelope de segurança (marketplaces exigem lacre)</td><td>Caixa de papelão com papel picado, porque peças 3D quebram nas quinas</td></tr>
+    <tr><td>Dentro</td><td>Tag na peça + cartão de agradecimento</td><td>Etiqueta da caixa + cartão de agradecimento</td></tr>
+  </table>
+</section>
+
+<section id="fotografia">
+  <p class="eyebrow">11 · Fotografia de produto</p>
+  <h2>Um padrão para o site, a Shopee e o Mercado Livre</h2>
+  <p class="lead">Os marketplaces privilegiam fotos quadradas com fundo limpo. Seguir o mesmo padrão em todos os canais faz a loja parecer uma marca, e não um conjunto de anúncios soltos.</p>
+  <h3>Regras gerais</h3>
+  <table>
+    <tr><th>Item</th><th>Padrão</th></tr>
+    <tr><td>Formato</td><td>Quadrado 1:1, mínimo de 1200×1200 px (Shopee e Mercado Livre ampliam com zoom a partir de 1200)</td></tr>
+    <tr><td>Foto 1 (capa)</td><td>Produto inteiro, centralizado, ocupando 80–85% do quadro, <strong>fundo branco puro</strong>, sem texto e sem logo (regra do Mercado Livre para a capa)</td></tr>
+    <tr><td>Luz</td><td>Luz natural de janela ou softbox lateral a 45°, com rebatedor branco do outro lado. Sem flash direto e sem luz amarela</td></tr>
+    <tr><td>Câmera</td><td>Celular no tripé, lente 1× ou 2× (nunca grande-angular), na altura do produto</td></tr>
+    <tr><td>Tratamento</td><td>Apenas exposição e balanço de branco. Cor fiel ao produto, porque cor diferente vira devolução</td></tr>
+    <tr><td>Nome do arquivo</td><td><code>LING-001-01-capa.jpg</code>, <code>HOME-003-04-medidas.jpg</code>…</td></tr>
+  </table>
+  <div class="two">
+    <div class="card lingerie">
+      <h3 style="margin-top:0">LINGERIE: sequência de 6 fotos</h3>
+      <ol><li>Capa: peça estendida (flat-lay) sobre fundo branco</li><li>Costas / verso</li><li>Detalhe: renda, cós, etiqueta de composição</li><li>Textura do tecido em macro</li><li>Cores disponíveis lado a lado</li><li>Tabela de medidas (arte padrão IZZALOH)</li></ol>
+      <p><strong>Linha infantil:</strong> somente flat-lay ou cabide. Nunca fotografar criança vestindo.</p>
+      <p>Fotos com modelo só com direito de uso confirmado (do fornecedor ou da modelo, por escrito).</p>
+    </div>
+    <div class="card home">
+      <h3 style="margin-top:0">HOME: sequência de 6 fotos</h3>
+      <ol><li>Capa: produto em ângulo de 3/4, fundo branco</li><li>Em uso: na pia, na penteadeira, na gaveta (ambiente claro, sem bagunça)</li><li><strong>Medidas</strong>: foto frontal com cotas L × P × A em mm (arte padrão)</li><li>Detalhe de acabamento: camadas, bordas, encaixes</li><li>Cores disponíveis: preto, branco e bege lado a lado</li><li>Escala: ao lado de um objeto conhecido (celular, frasco de perfume)</li></ol>
+      <p>Fundo opcional para fotos de ambiente: tecido de linho cru ou papel areia (#E6D9C6).</p>
+    </div>
+  </div>
+</section>
+
+<section id="voz">
+  <p class="eyebrow">12 · Tom de voz</p>
+  <h2>Próxima, clara e caprichosa</h2>
+  <table>
+    <tr><th>Fazemos</th><th>Evitamos</th></tr>
+    <tr><td>"Calcinha 100% algodão com cós de renda dupla, macia o dia inteiro."</td><td>Exagero ("a melhor do Brasil!!!"), palavras em caixa alta, muitos emojis</td></tr>
+    <tr><td>Tratar a cliente por "você" e assinar como família ("a gente")</td><td>Linguagem sensual perto de produtos infantis</td></tr>
+    <tr><td>Informar medidas, material e cuidado em todo anúncio</td><td>Prometer prazo, frete ou garantia sem confirmação</td></tr>
+  </table>
+</section>
+
+<section id="pendencias">
+  <p class="eyebrow">13 · Pendências</p>
+  <h2>A confirmar com a proprietária</h2>
+  <div class="pending">
+    <ul class="clean">
+      <li>Aprovação do redesenho do monograma e do wordmark.</li>
+      <li>Arquivo original do logo, para acertar as cores exatas do degradê.</li>
+      <li>Grafia oficial: IZZALOH (adotada provisoriamente) ou IzzaLoh.</li>
+      <li>Instagram da linha HOME: o mesmo perfil ou um perfil separado.</li>
+      <li>Gráfica / fornecedor de etiquetas e o orçamento (nada foi contratado).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer>IZZALOH · Manual de identidade visual v1.0 · Fontes: Cormorant Garamond, Jost, Inter e Pinyon Script (SIL OFL)</footer>
+</body>
+</html>
