@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Tokens da marca (espelho de brand/tokens/tokens.css). */
+@theme {
+  --color-coral: #f5576c;
+  --color-rose: #d14fa0;
+  --color-violet: #9150e8;
+  --color-rose-deep: #b83a86;
+
+  --color-ink: #151515;
+  --color-paper: #ffffff;
+  --color-linen: #f7f3ee;
+  --color-sand: #e6d9c6;
+  --color-taupe: #a8957c;
+  --color-stone: #6b6560;
+  --color-line: #e4ded6;
+  --color-whatsapp: #146c3b;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
+
+  --tracking-wordmark: 0.2em;
+  --tracking-line: 0.6em;
+  --tracking-eyebrow: 0.3em;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(90deg, #f5576c 0%, #d14fa0 50%, #9150e8 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(90deg, #f5576c 0%, #d14fa0 50%, #9150e8 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rose-deep);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
