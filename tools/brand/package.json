@@ -1,10 +1,11 @@
 {
   "name": "izzaloh-brand-tools",
   "version": "1.0.0",
-  "description": "Gera logotipos, ícones e etiquetas da IZZALOH",
+  "description": "Gera logotipos, Ã­cones e etiquetas da IZZALOH",
   "scripts": {
     "build": "node build.mjs && node labels.mjs",
-    "site": "node site-assets.mjs"
+    "site": "node site-assets.mjs",
+    "marketplaces": "node marketplace-assets.mjs"
   },
   "type": "module",
   "devDependencies": {
