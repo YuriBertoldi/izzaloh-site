@@ -68,6 +68,18 @@ export function Footer() {
                 {site.instagram.handle}
               </a>
             </li>
+            {site.marketplaces.shopee && (
+              <li>
+                <a
+                  href={site.marketplaces.shopee}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-paper/85 hover:text-paper hover:underline"
+                >
+                  Loja na Shopee
+                </a>
+              </li>
+            )}
             {legalNavigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-paper/85 hover:text-paper hover:underline">

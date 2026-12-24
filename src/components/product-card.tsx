@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { productPath, type Product } from "@/data/catalog";
-import { formatPrice } from "@/lib/seo";
+import { priceLabel } from "@/lib/seo";
 import { ProductVisual } from "@/components/product-visual";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
           </Link>
         </h3>
         <p className="text-sm leading-relaxed text-stone">{product.summary}</p>
-        <p className="mt-auto pt-3 font-label text-sm font-medium tracking-wide">{formatPrice(product.price)}</p>
+        <p className="mt-auto pt-3 font-label text-sm font-medium tracking-wide">{priceLabel(product)}</p>
       </div>
     </article>
   );

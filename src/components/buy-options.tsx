@@ -11,20 +11,20 @@ export function BuyOptions({ product }: { product: Product }) {
 
   return (
     <div className="flex flex-col gap-3">
+      {shopee && (
+        <ButtonLink href={shopee} external aria-label={`Comprar ${product.name} na Shopee (abre em nova aba)`}>
+          <Store className="size-5" aria-hidden="true" /> Comprar na Shopee
+        </ButtonLink>
+      )}
       <ButtonLink
         href={whatsappUrl(productInquiryMessage(product))}
         variant="whatsapp"
         external
-        aria-label={`Comprar ${product.name} pelo WhatsApp (abre em nova aba)`}
+        aria-label={`${product.price === null ? "Consultar" : "Comprar"} ${product.name} pelo WhatsApp (abre em nova aba)`}
       >
         <MessageCircle className="size-5" aria-hidden="true" />
         {product.price === null ? "Consultar no WhatsApp" : "Comprar pelo WhatsApp"}
       </ButtonLink>
-      {shopee && (
-        <ButtonLink href={shopee} variant="outline" external>
-          <Store className="size-5" aria-hidden="true" /> Comprar na Shopee
-        </ButtonLink>
-      )}
       {mercadoLivre && (
         <ButtonLink href={mercadoLivre} variant="outline" external>
           <Store className="size-5" aria-hidden="true" /> Comprar no Mercado Livre

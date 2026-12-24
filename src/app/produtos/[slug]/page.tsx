@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/product-card";
 import { BuyOptions } from "@/components/buy-options";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs, Container } from "@/components/ui";
-import { breadcrumbJsonLd, defaultOgImage, formatPrice, productJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOgImage, priceLabel, productJsonLd } from "@/lib/seo";
 import { asset } from "@/lib/asset";
 
 export const dynamicParams = false;
@@ -61,8 +61,9 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
     ...(category ? [["Categoria", category.name] as [string, string]] : []),
     ["Material", product.material ?? "A confirmar"],
     ["Cores", product.colors.length ? product.colors.join(", ") : "A confirmar"],
-    ["Tamanhos", product.sizes.length ? product.sizes.join(", ") : "Consulte pelo WhatsApp"],
-    ...(product.line === "3d" ? [["Dimensões", product.dimensions ?? "A confirmar"] as [string, string]] : []),
+    product.line === "3d"
+      ? ["Dimensões", product.dimensions ?? "A confirmar"]
+      : ["Tamanhos", product.sizes.length ? product.sizes.join(", ") : "Consulte pelo WhatsApp"],
   ];
 
   return (
@@ -90,7 +91,7 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
           <div>
             <p className="eyebrow">{line.name}</p>
             <h1 className="mt-3 text-4xl md:text-5xl">{product.name}</h1>
-            <p className="mt-4 font-label text-xl font-medium">{formatPrice(product.price)}</p>
+            <p className="mt-4 font-label text-xl font-medium">{priceLabel(product)}</p>
             <p className="mt-1 text-sm text-stone">{statusLabel[product.status]}</p>
             <p className="mt-6 text-lg leading-relaxed text-stone">{product.description}</p>
 

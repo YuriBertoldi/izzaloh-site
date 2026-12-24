@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
-import { Droplets, Flame, Layers, MessageCircle, Palette, Ruler, Sparkles } from "lucide-react";
+import { Flame, Layers, MessageCircle, Palette, Ruler, Sparkles, Store } from "lucide-react";
 import { categoriesByLine, lineInfo, productsByLine } from "@/data/catalog";
+import { site } from "@/data/site";
 import { ProductCard } from "@/components/product-card";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs, ButtonLink, Container, SectionHeading } from "@/components/ui";
@@ -10,23 +11,9 @@ import { asset } from "@/lib/asset";
 
 export const metadata = pageMetadata({
   title: "IZZALOH 3D: organizadores, utilidades e acessórios em impressão 3D",
-  description:
-    "Organizadores, porta-joias, utilidades de cozinha, chaveiros e acessórios impressos em 3D em PLA e PETG, nas cores preto, branco e bege.",
+  description: "Organizador de bancada, descanso de colher, alça para sacolas e outras utilidades impressas em 3D em PLA, nas cores preto e branco.",
   path: "/3d/",
 });
-
-const materials = [
-  {
-    name: "PLA",
-    icon: Sparkles,
-    text: "Acabamento bonito e cores firmes. Ideal para organizadores de penteadeira, porta-joias e peças que ficam longe de calor.",
-  },
-  {
-    name: "PETG",
-    icon: Droplets,
-    text: "Mais resistente à umidade e a variações de temperatura. Indicado para cozinha, banheiro e peças de uso intenso.",
-  },
-];
 
 export default function Line3dPage() {
   const categories = categoriesByLine("3d");
@@ -45,23 +32,37 @@ export default function Line3dPage() {
             <div className="[&_*]:!text-paper/80">
               <Breadcrumbs items={crumbs} />
             </div>
-            <p className="mt-6 font-label text-xs tracking-[0.3em] text-sand uppercase">Em breve</p>
+            <p className="mt-6 font-label text-xs tracking-[0.3em] text-sand uppercase">À venda na Shopee</p>
             <h1 className="mt-2 text-5xl md:text-6xl">{lineInfo["3d"].name}</h1>
             <p className="mt-4 max-w-lg text-lg text-paper/85">
-              Organizadores, utilidades, chaveiros e acessórios impressos em 3D em preto, branco e bege. Peças compactas, com medidas claras e
-              acabamento cuidadoso.
+              Organizadores e utilidades impressos em 3D em preto ou branco. Peças compactas, com medidas claras e acabamento cuidadoso.
             </p>
-            <ButtonLink href={whatsappUrl("Olá! Quero ser avisada quando a linha IZZALOH 3D for lançada.")} variant="light" external className="mt-8">
-              <MessageCircle className="size-5" aria-hidden="true" /> Quero ser avisada
-            </ButtonLink>
+            {site.marketplaces.shopee && (
+              <ButtonLink href={site.marketplaces.shopee} variant="light" external className="mt-8">
+                <Store className="size-5" aria-hidden="true" /> Ver a loja na Shopee
+              </ButtonLink>
+            )}
           </div>
           <img src={asset("/brand/izzaloh-3d-branco.svg")} alt="" className="mx-auto hidden w-64 md:block" width={280} height={240} />
         </Container>
       </section>
 
+      {products.length > 0 && (
+        <section className="pt-20">
+          <Container>
+            <SectionHeading eyebrow="Produtos" title="Já à venda" />
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <ProductCard key={product.code} product={product} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
       <section className="py-20">
         <Container>
-          <SectionHeading eyebrow="Categorias" title="O que vem por aí" />
+          <SectionHeading eyebrow="Categorias" title="O que fazemos em 3D" />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
               <li key={category.slug} id={category.slug} className="rounded-2xl border border-line bg-paper p-6">
@@ -70,13 +71,6 @@ export default function Line3dPage() {
               </li>
             ))}
           </ul>
-          {products.length > 0 && (
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => (
-                <ProductCard key={product.code} product={product} />
-              ))}
-            </div>
-          )}
         </Container>
       </section>
 
@@ -89,14 +83,13 @@ export default function Line3dPage() {
             Cada peça é produzida por nós em uma impressora 3D, a partir de filamento plástico derretido e depositado em camadas finas. Isso permite
             produzir sob demanda, sem estoque parado, e ajustar cores e tamanhos.
           </SectionHeading>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {materials.map(({ name, icon: Icon, text }) => (
-              <div key={name} className="rounded-2xl bg-paper p-6">
-                <Icon className="size-6" aria-hidden="true" />
-                <h3 className="mt-3 text-3xl">{name}</h3>
-                <p className="mt-2 leading-relaxed text-stone">{text}</p>
-              </div>
-            ))}
+          <div className="mt-10 rounded-2xl bg-paper p-6">
+            <Sparkles className="size-6" aria-hidden="true" />
+            <h3 className="mt-3 text-3xl">PLA</h3>
+            <p className="mt-2 leading-relaxed text-stone">
+              Todas as peças são feitas em PLA, um plástico de origem vegetal com acabamento bonito e cores firmes. Ele deforma com calor: mantenha
+              longe do fogo, do sol forte e do carro quente.
+            </p>
           </div>
           <ul className="mt-10 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <li className="flex gap-3">
@@ -106,7 +99,7 @@ export default function Line3dPage() {
               <Ruler className="size-5 shrink-0" aria-hidden="true" /> Peças de até 18 × 18 × 18 cm por impressão.
             </li>
             <li className="flex gap-3">
-              <Palette className="size-5 shrink-0" aria-hidden="true" /> Cores principais: preto, branco e bege.
+              <Palette className="size-5 shrink-0" aria-hidden="true" /> Cores: preto e branco.
             </li>
             <li className="flex gap-3">
               <Flame className="size-5 shrink-0" aria-hidden="true" /> Não use em lava-louças, micro-ondas ou perto do fogo.

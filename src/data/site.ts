@@ -6,7 +6,7 @@
 export const site = {
   name: "IZZALOH",
   legalName: null as string | null, // [CONFIRMAR] razão social / MEI
-  description: "IZZALOH é uma marca de família: lingerie de algodão confortável e, em breve, peças funcionais e acessórios em impressão 3D.",
+  description: "IZZALOH é uma marca de família: lingerie de algodão confortável e peças funcionais em impressão 3D.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "pt_BR",
   // Número público na bio do Instagram (@izzaloh_lingerie). [CONFIRMAR se continua o oficial]
@@ -16,9 +16,9 @@ export const site = {
     handle: "@izzaloh_lingerie",
     url: "https://www.instagram.com/izzaloh_lingerie/",
   },
-  // Lojas ainda não abertas: links ficam ocultos até existirem.
+  // Loja ainda não aberta = null: o link fica oculto.
   marketplaces: {
-    shopee: null as string | null,
+    shopee: "https://shopee.com.br/izzaloh" as string | null,
     mercadoLivre: null as string | null,
   },
   email: null as string | null, // [CONFIRMAR]
@@ -26,7 +26,7 @@ export const site = {
     "Razão social, CNPJ/MEI e endereço",
     "E-mail de contato",
     "Prazos de troca e devolução, frete e formas de pagamento",
-    "Links das lojas Shopee e Mercado Livre",
+    "Link da loja no Mercado Livre",
   ],
 } as const;
 
