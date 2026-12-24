@@ -31,7 +31,7 @@
 
 ## Regras de conteúdo aplicadas
 
-- **Produtos:** só peças que aparecem no Instagram da marca (15 de lingerie) ou nas lojas dela (3 da linha 3D). `source` registra a origem. Nenhum preço, tamanho ou estoque foi inventado.
+- **Produtos:** só peças que aparecem no Instagram da marca (9 de lingerie ainda à venda, confirmadas pela proprietária em 24/12/2026) ou nas lojas dela (3 da linha 3D). `source` registra a origem. Nenhum preço, tamanho ou estoque foi inventado.
 - **Fotos de lingerie:** vêm do Instagram da marca, com autorização da proprietária em 24/12/2026. Só entram fotos da peça, sem pessoas. `tools/fotos/lingerie.mjs` apaga a palavra "Frente" e deixa o fundo quadrado; a peça não é alterada.
 - **Linha 3D:** só produtos já publicados na Shopee e no Mercado Livre, com licença verificada.
 - **Shopee e Mercado Livre:** links reais, configurados em `src/data/site.ts` e `src/data/catalog.ts`.

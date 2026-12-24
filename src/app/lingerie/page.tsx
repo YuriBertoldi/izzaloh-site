@@ -12,7 +12,7 @@ import { asset } from "@/lib/asset";
 export const metadata = pageMetadata({
   title: "IZZALOH LINGERIE: calcinhas, tops e pijamas",
   description:
-    "Lingerie de algodão IZZALOH: calcinhas lisas e com renda, calçolas, tops, conjuntos, pijamas e linha infantil. Consulte tamanhos e preços pelo WhatsApp.",
+    "Lingerie de algodão IZZALOH: calcinhas lisas e com renda, calçolas, tops, pijamas e shorts. Consulte tamanhos e preços pelo WhatsApp.",
   path: "/lingerie/",
 });
 
@@ -35,8 +35,7 @@ export default function LingeriePage() {
             </div>
             <h1 className="mt-6 text-5xl md:text-6xl">{lineInfo.lingerie.name}</h1>
             <p className="mt-4 max-w-lg text-lg text-paper">
-              Calcinhas, tops, conjuntos e pijamas com foco em conforto, com muito algodão e detalhes em renda. Consulte tamanhos, cores e preços pelo
-              WhatsApp.
+              Calcinhas, tops e pijamas com foco em conforto, com muito algodão e detalhes em renda. Consulte tamanhos, cores e preços pelo WhatsApp.
             </p>
             <ButtonLink href={whatsappUrl("Olá! Quero saber mais sobre a linha IZZALOH LINGERIE.")} variant="light" external className="mt-8">
               <WhatsAppIcon className="size-5" aria-hidden="true" /> Atendimento no WhatsApp
