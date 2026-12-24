@@ -218,7 +218,7 @@ export const products: Product[] = [
     category: "cozinha",
     name: "Alça ergonômica para sacolas",
     summary: "Junta as sacolas de mercado e deixa carregar mais confortável.",
-    description: "Alça de mão para juntar e carregar sacolas de mercado com mais conforto. À venda com 1 ou 2 unidades.",
+    description: "Alça de mão para juntar e carregar sacolas de mercado com mais conforto. Na Shopee, venda com 1 ou 2 unidades; no Mercado Livre, o par.",
     features: ["Sulco para encaixar as alças das sacolas", "4 apoios para os dedos", "Pequena, cabe na bolsa"],
     material: "PLA (plástico de origem vegetal)",
     colors: ["Branco", "Preto"],
