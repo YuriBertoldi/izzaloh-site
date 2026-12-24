@@ -80,6 +80,18 @@ export function Footer() {
                 </a>
               </li>
             )}
+            {site.marketplaces.mercadoLivre && (
+              <li>
+                <a
+                  href={site.marketplaces.mercadoLivre}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-paper/85 hover:text-paper hover:underline"
+                >
+                  Loja no Mercado Livre
+                </a>
+              </li>
+            )}
             {legalNavigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-paper/85 hover:text-paper hover:underline">

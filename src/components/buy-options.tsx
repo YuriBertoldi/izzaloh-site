@@ -26,7 +26,7 @@ export function BuyOptions({ product }: { product: Product }) {
         {product.price === null ? "Consultar no WhatsApp" : "Comprar pelo WhatsApp"}
       </ButtonLink>
       {mercadoLivre && (
-        <ButtonLink href={mercadoLivre} variant="outline" external>
+        <ButtonLink href={mercadoLivre} variant="outline" external aria-label={`Comprar ${product.name} no Mercado Livre (abre em nova aba)`}>
           <Store className="size-5" aria-hidden="true" /> Comprar no Mercado Livre
         </ButtonLink>
       )}
