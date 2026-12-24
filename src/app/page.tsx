@@ -2,7 +2,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Heart, Layers, MessageCircle, Ruler, Store } from "lucide-react";
-import { categoriesByLine, lineInfo, productsByLine } from "@/data/catalog";
+import { lineInfo, productsByLine } from "@/data/catalog";
+import { site } from "@/data/site";
 import { ProductCard } from "@/components/product-card";
 import { InstagramCta } from "@/components/instagram-cta";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
@@ -11,14 +12,13 @@ import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: { absolute: "IZZALOH | Lingerie de algodão e peças em impressão 3D" },
-  description:
-    "Lingerie de algodão confortável e, em breve, organizadores, utilidades e acessórios feitos em impressão 3D. Atendimento pelo WhatsApp.",
+  description: "Lingerie de algodão confortável e organizadores e utilidades feitos em impressão 3D. Compre pela Shopee ou pelo WhatsApp.",
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
   const featured = productsByLine("lingerie").slice(0, 4);
-  const categories3d = categoriesByLine("3d");
+  const products3d = productsByLine("3d");
 
   return (
     <>
@@ -36,7 +36,7 @@ export default function HomePage() {
               Cuidado com o que é <span className="text-brand-gradient">seu</span>, todos os dias.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone">
-              Lingerie de algodão confortável e, em breve, peças em impressão 3D que facilitam o dia a dia. Feito com capricho, atendido de perto.
+              Lingerie de algodão confortável e peças em impressão 3D que facilitam o dia a dia. Feito com capricho, atendido de perto.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/lingerie/">Ver Lingerie</ButtonLink>
@@ -105,7 +105,7 @@ export default function HomePage() {
             <h2 className="text-4xl">{lineInfo["3d"].name}</h2>
             <p className="mt-2 max-w-sm text-paper/85">{lineInfo["3d"].tagline}</p>
             <span className="mt-6 inline-flex items-center gap-2 font-label text-sm tracking-[0.2em] text-sand uppercase">
-              Em breve · conheça <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              Ver produtos <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </span>
           </Link>
         </Container>
@@ -130,15 +130,14 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Prévia da linha 3D */}
+      {/* Linha 3D */}
       <section className="py-20 md:py-28">
-        <Container className="grid gap-12 md:grid-cols-2 md:items-center">
-          <div>
-            <SectionHeading eyebrow="IZZALOH 3D · em breve" title="Peças funcionais, feitas sob medida para o dia a dia">
-              Peças funcionais impressas em 3D, em PLA e PETG, nas cores preto, branco e bege. De organizadores a chaveiros, compactas e pensadas para
-              o uso real.
+        <Container>
+          <div className="grid gap-12 md:grid-cols-2 md:items-center">
+            <SectionHeading eyebrow="IZZALOH 3D" title="Peças funcionais, para o dia a dia">
+              Organizadores e utilidades impressos em 3D, em PLA, nas cores preto e branco. Compactos e pensados para o uso real.
             </SectionHeading>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            <ul className="grid gap-4 sm:grid-cols-3">
               <li className="flex flex-col gap-2 rounded-2xl border border-line p-4">
                 <Ruler className="size-5" aria-hidden="true" />
                 <span className="text-sm">Medidas sempre informadas</span>
@@ -153,14 +152,11 @@ export default function HomePage() {
               </li>
             </ul>
           </div>
-          <ul className="grid grid-cols-2 gap-4">
-            {categories3d.map((category) => (
-              <li key={category.slug} className="rounded-2xl bg-sand/60 p-5">
-                <h3 className="text-2xl">{category.name}</h3>
-                <p className="mt-2 text-sm text-stone">{category.description}</p>
-              </li>
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products3d.slice(0, 3).map((product) => (
+              <ProductCard key={product.code} product={product} />
             ))}
-          </ul>
+          </div>
         </Container>
       </section>
 
@@ -179,12 +175,16 @@ export default function HomePage() {
                 Chamar agora
               </ButtonLink>
             </div>
-            <div className="rounded-2xl border border-dashed border-line p-6 text-center">
-              <Store className="mx-auto size-8 text-stone" aria-hidden="true" />
-              <h3 className="mt-4 text-2xl">Shopee</h3>
-              <p className="mt-2 text-sm text-stone">Loja oficial em preparação.</p>
-              <p className="mt-6 font-label text-xs tracking-[0.2em] text-stone uppercase">Em breve</p>
-            </div>
+            {site.marketplaces.shopee && (
+              <div className="rounded-2xl border border-line p-6 text-center">
+                <Store className="mx-auto size-8" aria-hidden="true" />
+                <h3 className="mt-4 text-2xl">Shopee</h3>
+                <p className="mt-2 text-sm text-stone">Loja oficial com as peças da linha 3D.</p>
+                <ButtonLink href={site.marketplaces.shopee} external className="mt-6">
+                  Ir para a loja
+                </ButtonLink>
+              </div>
+            )}
             <div className="rounded-2xl border border-dashed border-line p-6 text-center">
               <Store className="mx-auto size-8 text-stone" aria-hidden="true" />
               <h3 className="mt-4 text-2xl">Mercado Livre</h3>

@@ -1,7 +1,7 @@
 # IZZALOH — site oficial
 
 Site institucional e vitrine da marca **IZZALOH**, com as linhas **LINGERIE** e **3D**.
-Não há checkout próprio: a compra é direcionada para o WhatsApp e, quando as lojas existirem, para a Shopee e o Mercado Livre.
+Não há checkout próprio: a compra é direcionada para o WhatsApp e para a loja na Shopee (o Mercado Livre entra quando a loja existir).
 
 - **Stack:** Next.js 16 (App Router, exportação estática) · React 19 · TypeScript · Tailwind CSS 4 · Lucide · Vitest
 - **Publicado em:** https://www.izzaloh.com.br/ (GitHub Pages com domínio próprio)
@@ -52,7 +52,7 @@ docs/                  análise, identidade, site e publicação
 
 - **Produto novo:** adicione um item em `src/data/catalog.ts` com o próximo código (`LING-007`, `3D-001`…). A página, o sitemap e os dados estruturados são gerados sozinhos. Os testes barram código ou slug duplicado.
 - **Fotos:** salve em `public/produtos/` como `LING-001-01-capa.jpg` (1200×1200) e liste em `images`. Só use fotos com direito de uso.
-- **Preço:** preencha `price` só quando estiver confirmado. Sem preço, o site mostra "Preço sob consulta" e não publica oferta no Google.
+- **Preço:** preencha `price` só quando estiver confirmado. Sem preço, o site mostra "À venda na Shopee" (com link do anúncio) ou "Preço sob consulta" e não publica oferta no Google.
 - **Links da Shopee e do Mercado Livre:** preencha em `src/data/site.ts` e no `marketplaces` de cada produto. Os botões aparecem automaticamente.
 - **Logos:** altere em `tools/brand`, rode `npm install && npm run build && npm run site` dentro dessa pasta.
 

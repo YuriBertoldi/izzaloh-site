@@ -25,9 +25,9 @@ describe("catálogo", () => {
     }
   });
 
-  it("só marca como disponível o produto com preço confirmado", () => {
+  it("só marca como disponível o produto com foto e com preço ou anúncio ativo", () => {
     for (const product of products.filter((item) => item.status === "disponivel")) {
-      expect(product.price, product.code).not.toBeNull();
+      expect(product.price ?? product.marketplaces.shopee ?? product.marketplaces.mercadoLivre, product.code).not.toBeNull();
       expect(product.images.length, product.code).toBeGreaterThan(0);
     }
   });

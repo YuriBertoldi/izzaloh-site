@@ -2,7 +2,7 @@
  * Catálogo IZZALOH — fonte única para o site e, depois, para os anúncios dos marketplaces.
  *
  * Regras:
- * - Só entram produtos que aparecem nas publicações da marca. Nada é inventado.
+ * - Só entram produtos que aparecem nas publicações da marca ou nas lojas dela. Nada é inventado.
  * - `price: null` = preço não confirmado ("Consulte pelo WhatsApp").
  * - `images: []` = sem foto autorizada ainda; o site mostra um marcador neutro.
  * - `pending` lista o que a proprietária ainda precisa confirmar.
@@ -12,7 +12,7 @@ export type ProductLine = "lingerie" | "3d";
 
 export type ProductStatus =
   | "sob-consulta" // aparece no Instagram, disponibilidade a confirmar
-  | "disponivel" // estoque e preço confirmados
+  | "disponivel" // à venda: preço confirmado aqui ou anúncio ativo em um marketplace
   | "em-breve"; // em desenvolvimento (linha 3D)
 
 export interface ProductImage {
@@ -61,6 +61,7 @@ export const categories: Category[] = [
 ];
 
 const noMarketplace = { shopee: null, mercadoLivre: null };
+const shopeeUrl = (itemId: string) => `https://shopee.com.br/product/1939292562/${itemId}/`;
 const lingeriePending = ["Preço", "Tamanhos e estoque", "Fotos autorizadas"];
 
 export const products: Product[] = [
@@ -183,6 +184,81 @@ export const products: Product[] = [
     marketplaces: noMarketplace,
     source: "Instagram @izzaloh_lingerie, 29/05/2025",
     pending: [...lingeriePending, "Se a linha infantil continua"],
+  },
+  {
+    code: "3D-009",
+    slug: "organizador-de-bancada-5-divisoes",
+    line: "3d",
+    category: "organizadores",
+    name: "Organizador de bancada 5 divisões",
+    summary: "Maquiagem, pincéis e itens de banheiro à mão e no lugar.",
+    description: "Organizador de bancada com cinco divisões para deixar maquiagem, pincéis e itens de banheiro à mão e no lugar.",
+    features: ["1 divisão comprida atrás, 2 no meio e 2 na frente", "Peça única, sem montagem", "Lateral canelada"],
+    material: "PLA (plástico de origem vegetal)",
+    colors: ["Branco", "Preto"],
+    sizes: [],
+    dimensions: "15,5 × 10,5 × 6,5 cm (largura × profundidade × altura); 143 g",
+    price: null,
+    status: "disponivel",
+    images: [
+      { src: "/produtos/3d-009-branco-1.webp", alt: "Organizador de bancada branco visto de cima, com cinco divisões" },
+      { src: "/produtos/3d-009-branco-2.webp", alt: "Organizador de bancada branco visto de trás, com a lateral canelada" },
+      { src: "/produtos/3d-009-preto.webp", alt: "Organizador de bancada preto (imagem ilustrativa)" },
+      { src: "/produtos/3d-009-cores.webp", alt: "Organizador de bancada nas cores preto e branco (imagem ilustrativa)" },
+    ],
+    marketplaces: { shopee: shopeeUrl("58276036231"), mercadoLivre: null },
+    source: "Loja IZZALOH na Shopee, 24/12/2026. Design original: The Print Drawer (CC0)",
+    pending: ["Foto real da peça preta"],
+  },
+  {
+    code: "3D-002",
+    slug: "alca-para-sacolas",
+    line: "3d",
+    category: "cozinha",
+    name: "Alça ergonômica para sacolas",
+    summary: "Junta as sacolas de mercado e deixa carregar mais confortável.",
+    description: "Alça de mão para juntar e carregar sacolas de mercado com mais conforto. À venda com 1 ou 2 unidades.",
+    features: ["Sulco para encaixar as alças das sacolas", "4 apoios para os dedos", "Pequena, cabe na bolsa"],
+    material: "PLA (plástico de origem vegetal)",
+    colors: ["Branco", "Preto"],
+    sizes: [],
+    dimensions: "11 × 2,5 × 2,5 cm (comprimento × largura × altura); 17 g cada",
+    price: null,
+    status: "disponivel",
+    images: [
+      { src: "/produtos/3d-002-branco-1.webp", alt: "Alça para sacolas branca em pé, com os apoios para os dedos" },
+      { src: "/produtos/3d-002-branco-2.webp", alt: "Alça para sacolas branca deitada" },
+      { src: "/produtos/3d-002-preto.webp", alt: "Duas alças para sacolas pretas (imagem ilustrativa)" },
+      { src: "/produtos/3d-002-cores.webp", alt: "Alças para sacolas nas cores preto e branco (imagem ilustrativa)" },
+    ],
+    marketplaces: { shopee: shopeeUrl("58276032585"), mercadoLivre: null },
+    source: "Loja IZZALOH na Shopee, 24/12/2026. Design original: vila (CC0)",
+    pending: ["Foto real da peça preta"],
+  },
+  {
+    code: "3D-001",
+    slug: "descanso-de-colher-4-vagas",
+    line: "3d",
+    category: "cozinha",
+    name: "Descanso de colher com bandeja",
+    summary: "Apoio para 4 colheres ou espátulas, com bandeja para os respingos.",
+    description:
+      "Apoio de bancada para colheres e espátulas, com bandeja que segura os respingos enquanto você cozinha. Não apoie utensílio que acabou de sair da panela ou do fogo: o PLA pode deformar com o calor.",
+    features: ["4 vagas para apoiar os cabos", "Bandeja com ranhuras que recolhe os respingos", "Lavar à mão com água fria"],
+    material: "PLA (plástico de origem vegetal)",
+    colors: ["Branco", "Preto"],
+    sizes: [],
+    dimensions: "10 × 15 × 3,5 cm (largura × comprimento × altura); 69 g",
+    price: null,
+    status: "disponivel",
+    images: [
+      { src: "/produtos/3d-001-branco-1.webp", alt: "Descanso de colher branco com bandeja e quatro vagas" },
+      { src: "/produtos/3d-001-preto.webp", alt: "Descanso de colher preto (imagem ilustrativa)" },
+      { src: "/produtos/3d-001-cores.webp", alt: "Descanso de colher nas cores preto e branco (imagem ilustrativa)" },
+    ],
+    marketplaces: { shopee: shopeeUrl("58276032502"), mercadoLivre: null },
+    source: "Loja IZZALOH na Shopee, 24/12/2026. Design original: The Print Drawer (CC0)",
+    pending: ["Foto real da peça preta"],
   },
 ];
 
