@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import { findCategory, lineInfo, productPath, products, findProduct } from "@/data/catalog";
+import { findCategory, lineInfo, productPath, products, findProduct, relatedProducts } from "@/data/catalog";
 import { ProductVisual } from "@/components/product-visual";
 import { ProductCard } from "@/components/product-card";
 import { BuyOptions } from "@/components/buy-options";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/produtos/[slug]">
       description: product.summary,
       url: productPath(product),
       type: "website",
-      images: product.images.length ? [{ url: product.images[0].src, width: 1200, height: 1200, alt: product.images[0].alt }] : [defaultOgImage],
+      images: product.images.length ? [{ url: product.images[0].src, alt: product.images[0].alt }] : [defaultOgImage],
     },
   };
 }
@@ -38,7 +38,6 @@ export async function generateMetadata({ params }: PageProps<"/produtos/[slug]">
 const statusLabel = {
   "sob-consulta": "Disponibilidade sob consulta",
   disponivel: "Disponível",
-  "em-breve": "Em breve",
 } as const;
 
 export default async function ProductPage({ params }: PageProps<"/produtos/[slug]">) {
@@ -53,17 +52,18 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
     { name: product.line === "lingerie" ? "Lingerie" : "3D", path: line.path },
     { name: product.name, path: productPath(product) },
   ];
-  const related = products.filter((item) => item.line === product.line && item.code !== product.code).slice(0, 3);
+  const related = relatedProducts(product);
 
   const specs: [string, string][] = [
     ["Código", product.code],
     ["Linha", line.name],
     ...(category ? [["Categoria", category.name] as [string, string]] : []),
-    ["Material", product.material ?? "A confirmar"],
-    ["Cores", product.colors.length ? product.colors.join(", ") : "A confirmar"],
-    product.line === "3d"
-      ? ["Dimensões", product.dimensions ?? "A confirmar"]
-      : ["Tamanhos", product.sizes.length ? product.sizes.join(", ") : "Consulte pelo WhatsApp"],
+    ...(product.material ? [["Material", product.material] as [string, string]] : []),
+    ...(product.colors.length ? [["Cores", product.colors.join(", ")] as [string, string]] : []),
+    ...(product.dimensions ? [["Dimensões", product.dimensions] as [string, string]] : []),
+    ...(product.line === "lingerie"
+      ? [["Tamanhos", product.sizes.length ? product.sizes.join(", ") : "Consulte pelo WhatsApp"] as [string, string]]
+      : []),
   ];
 
   return (

@@ -1,4 +1,4 @@
-import { LegalPage, ToConfirm } from "@/components/legal-page";
+import { LegalPage } from "@/components/legal-page";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,14 +10,11 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Política de privacidade" path="/politica-de-privacidade/" lastUpdate={null}>
+    <LegalPage title="Política de privacidade" path="/politica-de-privacidade/" lastUpdate="24 de dezembro de 2026">
       <p>Esta política explica como a IZZALOH trata dados pessoais, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 
       <h2>Quem somos</h2>
-      <p>
-        Controladora dos dados: IZZALOH, <ToConfirm>razão social, CNPJ ou MEI e endereço</ToConfirm>. Contato do responsável pelos dados:{" "}
-        <ToConfirm>e-mail</ToConfirm> ou WhatsApp {site.whatsappDisplay}.
-      </p>
+      <p>A IZZALOH é a responsável pelos dados tratados no atendimento. Para falar sobre os seus dados, chame no WhatsApp {site.whatsappDisplay}.</p>
 
       <h2>O que este site coleta</h2>
       <ul>
@@ -29,8 +26,7 @@ export default function PrivacyPage() {
           decide se envia.
         </li>
         <li>
-          O site <strong>não usa cookies de publicidade nem ferramentas de análise</strong> nesta versão.{" "}
-          <ToConfirm>atualizar se forem adicionadas</ToConfirm>
+          O site <strong>não usa cookies de publicidade nem ferramentas de análise</strong>.
         </li>
         <li>O provedor de hospedagem pode registrar dados técnicos de acesso (como endereço IP) para segurança e funcionamento.</li>
       </ul>
@@ -42,10 +38,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Por quanto tempo guardamos</h2>
-      <p>
-        Pelo tempo necessário para atender o pedido, cumprir obrigações legais e fiscais e resolver eventuais trocas.{" "}
-        <ToConfirm>prazo de guarda</ToConfirm>
-      </p>
+      <p>Pelo tempo necessário para atender o pedido, cumprir obrigações legais e fiscais e resolver eventuais trocas.</p>
 
       <h2>Seus direitos</h2>
       <p>

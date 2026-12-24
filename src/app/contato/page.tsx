@@ -1,7 +1,6 @@
-import { MessageCircle } from "lucide-react";
 import { Breadcrumbs, Container } from "@/components/ui";
 import { ContactForm } from "@/components/contact-form";
-import { InstagramIcon } from "@/components/icons";
+import { InstagramIcon, MercadoLivreIcon, ShopeeIcon, WhatsAppIcon } from "@/components/icons";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -11,6 +10,14 @@ export const metadata = pageMetadata({
   description: "Fale com a IZZALOH pelo WhatsApp ou pelo Instagram: dúvidas, pedidos, trocas e peças personalizadas.",
   path: "/contato/",
 });
+
+const { shopee, mercadoLivre } = site.marketplaces;
+const channels = [
+  { label: "WhatsApp", text: site.whatsappDisplay, href: whatsappUrl("Olá! Vim pelo site da IZZALOH."), Icon: WhatsAppIcon, color: "text-whatsapp" },
+  { label: "Instagram", text: site.instagram.handle, href: site.instagram.url, Icon: InstagramIcon, color: "text-rose-deep" },
+  ...(shopee ? [{ label: "Shopee", text: "Loja da linha 3D", href: shopee, Icon: ShopeeIcon, color: "" }] : []),
+  ...(mercadoLivre ? [{ label: "Mercado Livre", text: "Anúncios da linha 3D", href: mercadoLivre, Icon: MercadoLivreIcon, color: "" }] : []),
+];
 
 export default function ContactPage() {
   return (
@@ -29,34 +36,22 @@ export default function ContactPage() {
             Dúvidas sobre tamanho, disponibilidade, pedidos ou peças personalizadas: respondemos pelo WhatsApp e pelo Instagram.
           </p>
           <ul className="mt-8 space-y-4">
-            <li>
-              <a
-                href={whatsappUrl("Olá! Vim pelo site da IZZALOH.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-2xl border border-line p-5 hover:border-ink"
-              >
-                <MessageCircle className="size-6 text-whatsapp" aria-hidden="true" />
-                <span>
-                  <span className="block font-label text-xs tracking-[0.2em] text-stone uppercase">WhatsApp</span>
-                  <span className="text-lg">{site.whatsappDisplay}</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.instagram.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-2xl border border-line p-5 hover:border-ink"
-              >
-                <InstagramIcon className="size-6 text-rose-deep" aria-hidden="true" />
-                <span>
-                  <span className="block font-label text-xs tracking-[0.2em] text-stone uppercase">Instagram</span>
-                  <span className="text-lg">{site.instagram.handle}</span>
-                </span>
-              </a>
-            </li>
+            {channels.map(({ label, text, href, Icon, color }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 rounded-2xl border border-line p-5 hover:border-ink"
+                >
+                  <Icon className={`size-6 shrink-0 ${color}`} aria-hidden="true" />
+                  <span>
+                    <span className="block font-label text-xs tracking-[0.2em] text-stone uppercase">{label}</span>
+                    <span className="text-lg">{text}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <div className="rounded-3xl bg-linen p-6 md:p-10">

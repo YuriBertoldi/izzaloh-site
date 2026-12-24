@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { Breadcrumbs, ButtonLink, Container, DraftNotice } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, Container } from "@/components/ui";
 import { InstagramCta } from "@/components/instagram-cta";
 import { pageMetadata } from "@/lib/seo";
 import { asset } from "@/lib/asset";
@@ -11,9 +11,9 @@ export const metadata = pageMetadata({
 });
 
 const values = [
-  { title: "Conforto", text: "Algodão no corpo da peça e acabamentos que não incomodam." },
+  { title: "Conforto", text: "Peças pensadas para vestir bem o dia inteiro." },
   { title: "Proximidade", text: "Atendimento direto, por quem conhece cada produto." },
-  { title: "Capricho", text: "Do tecido à embalagem, cada detalhe importa." },
+  { title: "Capricho", text: "Do tecido ao acabamento, cada detalhe importa." },
   { title: "Funcionalidade", text: "Objetos simples que facilitam a rotina." },
 ];
 
@@ -44,14 +44,9 @@ export default function AboutPage() {
                 confortáveis, e atendimento próximo.
               </p>
               <p>
-                Agora a marca cresce com a <strong className="text-ink">IZZALOH 3D</strong>, uma linha de organizadores, utilidades e acessórios,
-                produzidos em impressão 3D. São dois universos com o mesmo cuidado com o que é pessoal e cotidiano.
+                Agora a marca cresce com a <strong className="text-ink">IZZALOH 3D</strong>, uma linha de organizadores e utilidades que produzimos em
+                impressão 3D. São dois universos com o mesmo cuidado com o que é pessoal e cotidiano.
               </p>
-            </div>
-            <div className="mt-6">
-              <DraftNotice>
-                <strong>Texto provisório:</strong> a história da fundação (quem criou, quando, de onde vem o nome) será completada com a proprietária.
-              </DraftNotice>
             </div>
           </div>
         </div>
