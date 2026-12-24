@@ -32,16 +32,23 @@ export default function Line3dPage() {
             <div className="[&_*]:!text-paper/80">
               <Breadcrumbs items={crumbs} />
             </div>
-            <p className="mt-6 font-label text-xs tracking-[0.3em] text-sand uppercase">À venda na Shopee</p>
+            <p className="mt-6 font-label text-xs tracking-[0.3em] text-sand uppercase">À venda na Shopee e no Mercado Livre</p>
             <h1 className="mt-2 text-5xl md:text-6xl">{lineInfo["3d"].name}</h1>
             <p className="mt-4 max-w-lg text-lg text-paper/85">
               Organizadores e utilidades impressos em 3D em preto ou branco. Peças compactas, com medidas claras e acabamento cuidadoso.
             </p>
-            {site.marketplaces.shopee && (
-              <ButtonLink href={site.marketplaces.shopee} variant="light" external className="mt-8">
-                <Store className="size-5" aria-hidden="true" /> Ver a loja na Shopee
-              </ButtonLink>
-            )}
+            <div className="mt-8 flex flex-wrap gap-3">
+              {site.marketplaces.shopee && (
+                <ButtonLink href={site.marketplaces.shopee} variant="light" external>
+                  <Store className="size-5" aria-hidden="true" /> Shopee
+                </ButtonLink>
+              )}
+              {site.marketplaces.mercadoLivre && (
+                <ButtonLink href={site.marketplaces.mercadoLivre} variant="light" external>
+                  <Store className="size-5" aria-hidden="true" /> Mercado Livre
+                </ButtonLink>
+              )}
+            </div>
           </div>
           <img src={asset("/brand/izzaloh-3d-branco.svg")} alt="" className="mx-auto hidden w-64 md:block" width={280} height={240} />
         </Container>

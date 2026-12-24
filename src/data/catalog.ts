@@ -62,6 +62,7 @@ export const categories: Category[] = [
 
 const noMarketplace = { shopee: null, mercadoLivre: null };
 const shopeeUrl = (itemId: string) => `https://shopee.com.br/product/1939292562/${itemId}/`;
+const mercadoLivreUrl = (itemId: string) => `https://produto.mercadolivre.com.br/MLB-${itemId}-_JM`;
 const lingeriePending = ["Preço", "Tamanhos e estoque", "Fotos autorizadas"];
 
 export const products: Product[] = [
@@ -206,7 +207,7 @@ export const products: Product[] = [
       { src: "/produtos/3d-009-preto.webp", alt: "Organizador de bancada preto (imagem ilustrativa)" },
       { src: "/produtos/3d-009-cores.webp", alt: "Organizador de bancada nas cores preto e branco (imagem ilustrativa)" },
     ],
-    marketplaces: { shopee: shopeeUrl("58276036231"), mercadoLivre: null },
+    marketplaces: { shopee: shopeeUrl("58276036231"), mercadoLivre: mercadoLivreUrl("8233093340") },
     source: "Loja IZZALOH na Shopee, 24/12/2026. Design original: The Print Drawer (CC0)",
     pending: ["Foto real da peça preta"],
   },
@@ -217,7 +218,8 @@ export const products: Product[] = [
     category: "cozinha",
     name: "Alça ergonômica para sacolas",
     summary: "Junta as sacolas de mercado e deixa carregar mais confortável.",
-    description: "Alça de mão para juntar e carregar sacolas de mercado com mais conforto. À venda com 1 ou 2 unidades.",
+    description:
+      "Alça de mão para juntar e carregar sacolas de mercado com mais conforto. Na Shopee, venda com 1 ou 2 unidades; no Mercado Livre, o par.",
     features: ["Sulco para encaixar as alças das sacolas", "4 apoios para os dedos", "Pequena, cabe na bolsa"],
     material: "PLA (plástico de origem vegetal)",
     colors: ["Branco", "Preto"],
@@ -231,7 +233,7 @@ export const products: Product[] = [
       { src: "/produtos/3d-002-preto.webp", alt: "Duas alças para sacolas pretas (imagem ilustrativa)" },
       { src: "/produtos/3d-002-cores.webp", alt: "Alças para sacolas nas cores preto e branco (imagem ilustrativa)" },
     ],
-    marketplaces: { shopee: shopeeUrl("58276032585"), mercadoLivre: null },
+    marketplaces: { shopee: shopeeUrl("58276032585"), mercadoLivre: mercadoLivreUrl("8233131740") },
     source: "Loja IZZALOH na Shopee, 24/12/2026. Design original: vila (CC0)",
     pending: ["Foto real da peça preta"],
   },
@@ -256,7 +258,7 @@ export const products: Product[] = [
       { src: "/produtos/3d-001-preto.webp", alt: "Descanso de colher preto (imagem ilustrativa)" },
       { src: "/produtos/3d-001-cores.webp", alt: "Descanso de colher nas cores preto e branco (imagem ilustrativa)" },
     ],
-    marketplaces: { shopee: shopeeUrl("58276032502"), mercadoLivre: null },
+    marketplaces: { shopee: shopeeUrl("58276032502"), mercadoLivre: mercadoLivreUrl("8233131582") },
     source: "Loja IZZALOH na Shopee, 24/12/2026. Design original: The Print Drawer (CC0)",
     pending: ["Foto real da peça preta"],
   },

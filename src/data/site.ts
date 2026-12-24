@@ -19,15 +19,10 @@ export const site = {
   // Loja ainda não aberta = null: o link fica oculto.
   marketplaces: {
     shopee: "https://shopee.com.br/izzaloh" as string | null,
-    mercadoLivre: null as string | null,
+    mercadoLivre: "https://lista.mercadolivre.com.br/_CustId_3954011052" as string | null,
   },
   email: null as string | null, // [CONFIRMAR]
-  pendingConfirmation: [
-    "Razão social, CNPJ/MEI e endereço",
-    "E-mail de contato",
-    "Prazos de troca e devolução, frete e formas de pagamento",
-    "Link da loja no Mercado Livre",
-  ],
+  pendingConfirmation: ["Razão social, CNPJ/MEI e endereço", "E-mail de contato", "Prazos de troca e devolução, frete e formas de pagamento"],
 } as const;
 
 export const navigation = [

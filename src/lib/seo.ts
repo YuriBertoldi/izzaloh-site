@@ -80,8 +80,10 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 
 /** Texto no lugar do preço: produto só com anúncio ativo aponta para a loja, onde o preço é mantido. */
 export function priceLabel(product: Product): string {
-  if (product.price === null && product.marketplaces.shopee) return "À venda na Shopee";
-  return formatPrice(product.price);
+  const { shopee, mercadoLivre } = product.marketplaces;
+  if (product.price !== null || (!shopee && !mercadoLivre)) return formatPrice(product.price);
+  if (shopee && mercadoLivre) return "À venda na Shopee e no Mercado Livre";
+  return shopee ? "À venda na Shopee" : "À venda no Mercado Livre";
 }
 
 export function formatPrice(price: number | null): string {

@@ -12,7 +12,8 @@ import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: { absolute: "IZZALOH | Lingerie de algodão e peças em impressão 3D" },
-  description: "Lingerie de algodão confortável e organizadores e utilidades feitos em impressão 3D. Compre pela Shopee ou pelo WhatsApp.",
+  description:
+    "Lingerie de algodão confortável e organizadores e utilidades feitos em impressão 3D. Compre pela Shopee, pelo Mercado Livre ou pelo WhatsApp.",
   alternates: { canonical: "/" },
 };
 
@@ -185,12 +186,16 @@ export default function HomePage() {
                 </ButtonLink>
               </div>
             )}
-            <div className="rounded-2xl border border-dashed border-line p-6 text-center">
-              <Store className="mx-auto size-8 text-stone" aria-hidden="true" />
-              <h3 className="mt-4 text-2xl">Mercado Livre</h3>
-              <p className="mt-2 text-sm text-stone">Loja oficial em preparação.</p>
-              <p className="mt-6 font-label text-xs tracking-[0.2em] text-stone uppercase">Em breve</p>
-            </div>
+            {site.marketplaces.mercadoLivre && (
+              <div className="rounded-2xl border border-line p-6 text-center">
+                <Store className="mx-auto size-8" aria-hidden="true" />
+                <h3 className="mt-4 text-2xl">Mercado Livre</h3>
+                <p className="mt-2 text-sm text-stone">Nossos anúncios da linha 3D.</p>
+                <ButtonLink href={site.marketplaces.mercadoLivre} external className="mt-6">
+                  Ver anúncios
+                </ButtonLink>
+              </div>
+            )}
           </div>
         </Container>
       </section>
