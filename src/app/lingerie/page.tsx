@@ -1,18 +1,18 @@
 /* eslint-disable @next/next/no-img-element */
-import { MessageCircle } from "lucide-react";
 import { categoriesByLine, lineInfo, productsByLine } from "@/data/catalog";
+import { WhatsAppIcon } from "@/components/icons";
 import { ProductCard } from "@/components/product-card";
 import { InstagramCta } from "@/components/instagram-cta";
 import { JsonLd } from "@/components/json-ld";
-import { Breadcrumbs, ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, Container } from "@/components/ui";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { asset } from "@/lib/asset";
 
 export const metadata = pageMetadata({
-  title: "IZZALOH LINGERIE: calcinhas, sutiãs e pijamas",
+  title: "IZZALOH LINGERIE: calcinhas, tops e pijamas",
   description:
-    "Lingerie de algodão IZZALOH: calcinhas com renda, calçolas, bralettes, pijamas e linha infantil. Consulte tamanhos e preços pelo WhatsApp.",
+    "Lingerie de algodão IZZALOH: calcinhas lisas e com renda, calçolas, tops, conjuntos, pijamas e linha infantil. Consulte tamanhos e preços pelo WhatsApp.",
   path: "/lingerie/",
 });
 
@@ -27,19 +27,19 @@ export default function LingeriePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <section className="bg-brand-gradient text-paper">
+      <section className="bg-brand-gradient-deep text-paper">
         <Container className="grid items-center gap-8 py-14 md:grid-cols-[1.3fr_1fr] md:py-20">
           <div>
-            <div className="[&_*]:!text-paper/85">
+            <div className="[&_*]:!text-paper">
               <Breadcrumbs items={crumbs} />
             </div>
             <h1 className="mt-6 text-5xl md:text-6xl">{lineInfo.lingerie.name}</h1>
-            <p className="mt-4 max-w-lg text-lg text-paper/90">
-              Calcinhas, sutiãs e pijamas com foco em conforto: algodão no corpo da peça e renda nos detalhes. Para o dia a dia, do jeito que você
-              gosta de se sentir.
+            <p className="mt-4 max-w-lg text-lg text-paper">
+              Calcinhas, tops, conjuntos e pijamas com foco em conforto, com muito algodão e detalhes em renda. Consulte tamanhos, cores e preços pelo
+              WhatsApp.
             </p>
             <ButtonLink href={whatsappUrl("Olá! Quero saber mais sobre a linha IZZALOH LINGERIE.")} variant="light" external className="mt-8">
-              <MessageCircle className="size-5" aria-hidden="true" /> Atendimento no WhatsApp
+              <WhatsAppIcon className="size-5" aria-hidden="true" /> Atendimento no WhatsApp
             </ButtonLink>
           </div>
           <img src={asset("/brand/izzaloh-lingerie-branco.svg")} alt="" className="mx-auto hidden w-72 md:block" width={300} height={240} />
@@ -79,20 +79,13 @@ export default function LingeriePage() {
                   ))}
                 </div>
               ) : (
-                <p className="mt-8 text-stone">Novas peças em breve. Pergunte pelo WhatsApp o que está disponível.</p>
+                <p className="mt-8 text-stone">Consulte pelo WhatsApp as peças desta categoria.</p>
               )}
             </section>
           );
         })}
       </Container>
 
-      <section className="bg-linen py-16">
-        <Container>
-          <SectionHeading eyebrow="Galeria" title="Veja as peças no Instagram">
-            As fotos oficiais do site estão sendo produzidas. Enquanto isso, as peças aparecem no nosso perfil.
-          </SectionHeading>
-        </Container>
-      </section>
       <InstagramCta />
     </>
   );

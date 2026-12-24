@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
-import { InstagramIcon } from "@/components/icons";
+import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { legalNavigation, navigation, site } from "@/data/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { asset } from "@/lib/asset";
@@ -32,7 +31,7 @@ export function Footer() {
               className="inline-flex size-11 items-center justify-center rounded-full border border-paper/25 transition-colors hover:bg-paper hover:text-ink"
               aria-label="WhatsApp (abre em nova aba)"
             >
-              <MessageCircle className="size-5" aria-hidden="true" />
+              <WhatsAppIcon className="size-5" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -104,7 +103,7 @@ export function Footer() {
       </div>
       <div className="border-t border-paper/15">
         <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-paper/60">
-          © {year} IZZALOH. Todos os direitos reservados. As compras são feitas pelo WhatsApp e pelos marketplaces oficiais.
+          © {year} IZZALOH. Todos os direitos reservados. As compras são feitas pelo WhatsApp, pela Shopee e pelo Mercado Livre.
         </p>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { ChevronRight, Info } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 type Variant = "primary" | "outline" | "whatsapp" | "light";
 
@@ -81,15 +81,5 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
         ))}
       </ol>
     </nav>
-  );
-}
-
-/** Aviso visível de conteúdo provisório, que depende de confirmação da proprietária. */
-export function DraftNotice({ children }: { children: ReactNode }) {
-  return (
-    <div role="note" className="flex gap-3 rounded-xl border border-[#F1D39B] bg-[#FFF7E6] p-4 text-sm leading-relaxed text-ink">
-      <Info className="mt-0.5 size-5 shrink-0 text-[#8A5A00]" aria-hidden="true" />
-      <div>{children}</div>
-    </div>
   );
 }

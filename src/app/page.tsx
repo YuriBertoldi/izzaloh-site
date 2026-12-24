@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Heart, Layers, MessageCircle, Ruler, Store } from "lucide-react";
+import { ArrowRight, Heart, Layers, Ruler } from "lucide-react";
 import { lineInfo, productsByLine } from "@/data/catalog";
 import { site } from "@/data/site";
 import { ProductCard } from "@/components/product-card";
+import { MercadoLivreIcon, ShopeeIcon, WhatsAppIcon } from "@/components/icons";
 import { InstagramCta } from "@/components/instagram-cta";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -17,8 +18,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** Uma peça de cada tipo na página inicial. */
+const featuredCodes = ["LING-001", "LING-007", "LING-003", "LING-004"];
+
 export default function HomePage() {
-  const featured = productsByLine("lingerie").slice(0, 4);
+  const featured = productsByLine("lingerie").filter((product) => featuredCodes.includes(product.code));
   const products3d = productsByLine("3d");
 
   return (
@@ -32,7 +36,7 @@ export default function HomePage() {
         />
         <Container className="relative grid items-center gap-10 py-16 md:grid-cols-2 md:py-28">
           <div>
-            <p className="eyebrow">Marca de família · desde o Instagram</p>
+            <p className="eyebrow">Lingerie e impressão 3D</p>
             <h1 className="mt-4 text-5xl leading-[1.05] md:text-7xl">
               Cuidado com o que é <span className="text-brand-gradient">seu</span>, todos os dias.
             </h1>
@@ -66,7 +70,7 @@ export default function HomePage() {
           <p className="text-lg leading-relaxed text-stone">
             A IZZALOH começou vendendo lingerie de algodão pelo Instagram e pelo WhatsApp, com atendimento próximo. Agora a marca cresce em duas
             linhas: <strong className="text-ink">LINGERIE</strong>, para vestir com conforto, e <strong className="text-ink">3D</strong>, para o dia a
-            dia: organizadores, utilidades e acessórios bonitos e funcionais, feitos em impressão 3D.
+            dia: organizadores e utilidades bonitos e funcionais, feitos em impressão 3D.
           </p>
         </Container>
       </section>
@@ -76,7 +80,7 @@ export default function HomePage() {
         <Container className="grid gap-6 md:grid-cols-2">
           <Link
             href="/lingerie/"
-            className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-brand-gradient p-8 text-paper"
+            className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-brand-gradient-deep p-8 text-paper"
           >
             <img
               src={asset("/brand/izzaloh-lingerie-branco.svg")}
@@ -86,7 +90,7 @@ export default function HomePage() {
               height={200}
             />
             <h2 className="text-4xl">{lineInfo.lingerie.name}</h2>
-            <p className="mt-2 max-w-sm text-paper/90">{lineInfo.lingerie.tagline}</p>
+            <p className="mt-2 max-w-sm text-paper">{lineInfo.lingerie.tagline}</p>
             <span className="mt-6 inline-flex items-center gap-2 font-label text-sm tracking-[0.2em] uppercase">
               Ver coleção <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </span>
@@ -117,7 +121,7 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading eyebrow="IZZALOH LINGERIE" title="Peças em destaque">
-              Preço e tamanhos sob consulta. Fale com a gente no WhatsApp.
+              Consulte preço, tamanhos e cores pelo WhatsApp.
             </SectionHeading>
             <ButtonLink href="/lingerie/" variant="outline">
               Ver todas
@@ -136,7 +140,7 @@ export default function HomePage() {
         <Container>
           <div className="grid gap-12 md:grid-cols-2 md:items-center">
             <SectionHeading eyebrow="IZZALOH 3D" title="Peças funcionais, para o dia a dia">
-              Organizadores e utilidades impressos em 3D, em PLA, nas cores preto e branco. Compactos e pensados para o uso real.
+              Organizadores e utilidades impressos em 3D, em PLA, nas cores preto e branco. Compactos, com medidas claras e pensados para o uso real.
             </SectionHeading>
             <ul className="grid gap-4 sm:grid-cols-3">
               <li className="flex flex-col gap-2 rounded-2xl border border-line p-4">
@@ -162,25 +166,23 @@ export default function HomePage() {
       </section>
 
       {/* Como comprar */}
-      <section aria-labelledby="como-comprar" className="border-y border-line py-20">
+      <section aria-label="Como comprar" className="border-y border-line py-20">
         <Container>
           <SectionHeading eyebrow="Como comprar" title="Escolha o canal que preferir" align="center" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             <div className="rounded-2xl border border-line p-6 text-center">
-              <MessageCircle className="mx-auto size-8 text-whatsapp" aria-hidden="true" />
-              <h3 id="como-comprar" className="mt-4 text-2xl">
-                WhatsApp
-              </h3>
-              <p className="mt-2 text-sm text-stone">Atendimento direto, tira-dúvidas sobre tamanho e disponibilidade.</p>
+              <WhatsAppIcon className="mx-auto size-8 text-whatsapp" aria-hidden="true" />
+              <h3 className="mt-4 text-2xl">WhatsApp</h3>
+              <p className="mt-2 text-sm text-stone">Lingerie e linha 3D, com atendimento direto sobre tamanho e cor.</p>
               <ButtonLink href={whatsappUrl("Olá! Vim pelo site da IZZALOH e quero fazer um pedido.")} variant="whatsapp" external className="mt-6">
                 Chamar agora
               </ButtonLink>
             </div>
             {site.marketplaces.shopee && (
               <div className="rounded-2xl border border-line p-6 text-center">
-                <Store className="mx-auto size-8" aria-hidden="true" />
+                <ShopeeIcon className="mx-auto size-8" aria-hidden="true" />
                 <h3 className="mt-4 text-2xl">Shopee</h3>
-                <p className="mt-2 text-sm text-stone">Loja oficial com as peças da linha 3D.</p>
+                <p className="mt-2 text-sm text-stone">Nossa loja com as peças da linha 3D.</p>
                 <ButtonLink href={site.marketplaces.shopee} external className="mt-6">
                   Ir para a loja
                 </ButtonLink>
@@ -188,7 +190,7 @@ export default function HomePage() {
             )}
             {site.marketplaces.mercadoLivre && (
               <div className="rounded-2xl border border-line p-6 text-center">
-                <Store className="mx-auto size-8" aria-hidden="true" />
+                <MercadoLivreIcon className="mx-auto size-8" aria-hidden="true" />
                 <h3 className="mt-4 text-2xl">Mercado Livre</h3>
                 <p className="mt-2 text-sm text-stone">Nossos anúncios da linha 3D.</p>
                 <ButtonLink href={site.marketplaces.mercadoLivre} external className="mt-6">

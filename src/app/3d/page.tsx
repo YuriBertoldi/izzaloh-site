@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-import { Flame, Layers, MessageCircle, Palette, Ruler, Sparkles, Store } from "lucide-react";
-import { categoriesByLine, lineInfo, productsByLine } from "@/data/catalog";
+import { Flame, Layers, Palette, Ruler, Sparkles } from "lucide-react";
+import { lineInfo, productsByLine } from "@/data/catalog";
 import { site } from "@/data/site";
+import { MercadoLivreIcon, ShopeeIcon, WhatsAppIcon } from "@/components/icons";
 import { ProductCard } from "@/components/product-card";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs, ButtonLink, Container, SectionHeading } from "@/components/ui";
@@ -10,13 +11,12 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import { asset } from "@/lib/asset";
 
 export const metadata = pageMetadata({
-  title: "IZZALOH 3D: organizadores, utilidades e acessórios em impressão 3D",
-  description: "Organizador de bancada, descanso de colher, alça para sacolas e outras utilidades impressas em 3D em PLA, nas cores preto e branco.",
+  title: "IZZALOH 3D: organizadores e utilidades em impressão 3D",
+  description: "Organizador de bancada, descanso de colher, alça para sacolas: peças impressas em 3D, em PLA, nas cores preto e branco.",
   path: "/3d/",
 });
 
 export default function Line3dPage() {
-  const categories = categoriesByLine("3d");
   const products = productsByLine("3d");
   const crumbs = [
     { name: "Início", path: "/" },
@@ -40,12 +40,12 @@ export default function Line3dPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               {site.marketplaces.shopee && (
                 <ButtonLink href={site.marketplaces.shopee} variant="light" external>
-                  <Store className="size-5" aria-hidden="true" /> Shopee
+                  <ShopeeIcon className="size-5" aria-hidden="true" /> Shopee
                 </ButtonLink>
               )}
               {site.marketplaces.mercadoLivre && (
                 <ButtonLink href={site.marketplaces.mercadoLivre} variant="light" external>
-                  <Store className="size-5" aria-hidden="true" /> Mercado Livre
+                  <MercadoLivreIcon className="size-5" aria-hidden="true" /> Mercado Livre
                 </ButtonLink>
               )}
             </div>
@@ -55,9 +55,9 @@ export default function Line3dPage() {
       </section>
 
       {products.length > 0 && (
-        <section className="pt-20">
+        <section className="py-20">
           <Container>
-            <SectionHeading eyebrow="Produtos" title="Já à venda" />
+            <SectionHeading eyebrow="Produtos" title="Peças à venda" />
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((product) => (
                 <ProductCard key={product.code} product={product} />
@@ -66,20 +66,6 @@ export default function Line3dPage() {
           </Container>
         </section>
       )}
-
-      <section className="py-20">
-        <Container>
-          <SectionHeading eyebrow="Categorias" title="O que fazemos em 3D" />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category) => (
-              <li key={category.slug} id={category.slug} className="rounded-2xl border border-line bg-paper p-6">
-                <h2 className="text-2xl">{category.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-stone">{category.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
 
       <section aria-labelledby="impressao-3d" className="bg-sand/50 py-20">
         <Container>
@@ -118,11 +104,11 @@ export default function Line3dPage() {
       <section className="py-20">
         <Container className="grid gap-8 rounded-3xl border border-line p-8 md:grid-cols-[1.5fr_1fr] md:items-center md:p-12">
           <SectionHeading eyebrow="Personalizados" title="Precisa de uma peça na medida?">
-            Conte o que você imagina: um organizador na medida do espaço, um chaveiro com nome ou outra peça, e a cor. Avaliamos se é possível
-            produzir e passamos o orçamento pelo WhatsApp.
+            Conte o que você imagina: um organizador na medida do seu espaço, um chaveiro com nome ou outra peça. Avaliamos se é possível produzir e
+            passamos o orçamento pelo WhatsApp.
           </SectionHeading>
           <ButtonLink href={whatsappUrl("Olá! Gostaria de um orçamento de peça personalizada IZZALOH 3D.")} variant="whatsapp" external>
-            <MessageCircle className="size-5" aria-hidden="true" /> Pedir orçamento
+            <WhatsAppIcon className="size-5" aria-hidden="true" /> Pedir orçamento
           </ButtonLink>
         </Container>
       </section>
